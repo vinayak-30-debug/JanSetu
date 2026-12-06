@@ -1,7 +1,7 @@
 import {
   Home, FileText, ChevronDown, ChevronRight,
   HeartPulse, Heart, Landmark, GraduationCap,
-  Phone, Mail, HelpCircle, MessageCircle, ListChecks, Shield
+  Phone, Mail, HelpCircle, MessageCircle, ListChecks, Shield, Building2
 } from "lucide-react";
 import { useState } from "react";
 import { useBBN } from "@/context/BBNContext";
@@ -64,6 +64,14 @@ export function LeftSidebar() {
             <span className="truncate">{t("all_schemes", "All Schemes")}</span>
           </button>
         </div>
+        <button
+          onClick={() => setActiveTab("Government Services")}
+          aria-current={activeTab === "Government Services" ? "page" : undefined}
+          className={`sidebar-nav-item mt-2 flex w-full items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-sidebar-foreground sidebar-section-head ${activeTab === "Government Services" ? "sidebar-nav-item-active bg-sidebar-accent/45" : "bg-sidebar-accent/30 hover:bg-sidebar-accent/50"}`}
+        >
+          <Building2 size={16} />
+          <span>{t("government_services", "Government Services")}</span>
+        </button>
       </div>
 
       <div className="px-4 mt-5">

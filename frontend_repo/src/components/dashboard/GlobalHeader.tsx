@@ -13,6 +13,7 @@ import {
 const navItems = [
   { key: "Dashboard", labelKey: "dashboard", fallback: "Dashboard" },
   { key: "All Schemes", labelKey: "all_schemes", fallback: "All Schemes" },
+  { key: "Government Services", labelKey: "government_services", fallback: "Government Services" },
   { key: "Eligibility", labelKey: "eligibility", fallback: "Eligibility" },
   { key: "Claim Assistance", labelKey: "claim_assistance", fallback: "Claim Assistance" },
   { key: "Optimization", labelKey: "optimization", fallback: "Optimization" },

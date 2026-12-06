@@ -6,7 +6,7 @@ from pathlib import Path
 class Settings(BaseSettings):
     APP_NAME: str = "Bharat Benefits Navigator"
     DEBUG: bool = True
-    FRONTEND_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    FRONTEND_ORIGINS: str = "http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173,http://127.0.0.1:5173"
     
     # Database
     USE_MONGO: bool = True

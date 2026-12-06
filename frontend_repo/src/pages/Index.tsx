@@ -15,6 +15,7 @@ import { ProfileCompletionModal } from "@/components/dashboard/ProfileCompletion
 import { ApplyNowPage } from "@/components/dashboard/ApplyNowPage";
 import { RTAPanel } from "@/components/dashboard/RTAPanel";
 import { AllSchemesPanel } from "@/components/dashboard/AllSchemesPanel";
+import { GovernmentServicesPanel } from "@/components/dashboard/GovernmentServicesPanel";
 import { AadhaarDataVaultModal } from "@/components/dashboard/AadhaarDataVaultModal";
 import {
   EligibilityOverviewSkeleton,
@@ -30,7 +31,7 @@ const Index = () => {
 
   useEffect(() => {
     closeSchemeDetails();
-    if (userProfile && activeTab !== "Dashboard" && activeTab !== "All Schemes") {
+    if (userProfile && activeTab !== "Dashboard" && activeTab !== "All Schemes" && activeTab !== "Government Services") {
       runQuery(`Show me details for ${activeTab}`);
     }
   }, [activeTab, userProfile]);
@@ -66,6 +67,8 @@ const Index = () => {
             <AllSchemesPanel />
           </div>
         );
+      case "Government Services":
+        return <GovernmentServicesPanel />;
       default:
         return renderDashboardLayout();
     }
@@ -78,7 +81,7 @@ const Index = () => {
         <LeftSidebar />
 
         <main className="flex-1 min-h-0 p-6 overflow-y-auto hide-scrollbar">
-          {activeTab !== "Eligibility" && activeTab !== "Claim Assistance" && activeTab !== "Insights" && activeTab !== "All Schemes" && (
+          {activeTab !== "Eligibility" && activeTab !== "Claim Assistance" && activeTab !== "Insights" && activeTab !== "All Schemes" && activeTab !== "Government Services" && (
             <HeroSection showSearch={activeTab !== "Optimization"} />
           )}
           {renderContent()}

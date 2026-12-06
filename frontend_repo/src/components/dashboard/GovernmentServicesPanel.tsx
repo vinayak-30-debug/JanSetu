@@ -1,0 +1,176 @@
+import { useMemo, useState } from "react";
+import { ArrowUpRight, BadgeCheck, Building2, FileSearch, MapPin, Search, X } from "lucide-react";
+
+const VERIFIED_ON = "7 Dec 2026";
+type GovernmentService = {
+  id: string;
+  name: string;
+  department: string;
+  category: string;
+  aliases: string;
+  summary: string;
+  channelUrl?: string;
+};
+
+const TELANGANA_SERVICES: GovernmentService[] = [
+  {
+    id: "telangana-caste-certificate",
+    name: "Caste Certificate",
+    department: "Revenue Department, Telangana",
+    category: "Identity & Certificates",
+    aliases: "community certificate proof of caste",
+    summary: "Apply for a caste certificate through Telangana’s MeeSeva services.",
+  },
+  {
+    id: "telangana-income-certificate",
+    name: "Income Certificate",
+    department: "Revenue Department, Telangana",
+    category: "Identity & Certificates",
+    aliases: "proof of income income proof",
+    summary: "Apply for an income certificate through Telangana’s MeeSeva services.",
+  },
+  {
+    id: "telangana-residence-certificate",
+    name: "Residence Certificate",
+    department: "Revenue Department, Telangana",
+    category: "Identity & Certificates",
+    aliases: "domicile certificate proof of address address proof",
+    summary: "Find the official route for a Telangana residence certificate.",
+  },
+  {
+    id: "telangana-birth-certificate",
+    name: "Birth Certificate",
+    department: "Public Utility Services, Telangana",
+    category: "Civil Registration",
+    aliases: "birth registration child birth document",
+    summary: "Get the official application form for a birth certificate.",
+    channelUrl: "https://ts.meeseva.telangana.gov.in/meeseva/downloadzip.htm?filename=CDMAAPPLICATIONFORBIRTHCERTIFICATE.pdf",
+  },
+  {
+    id: "telangana-land-records",
+    name: "Record of Rights (ROR)",
+    department: "Revenue Department, Telangana",
+    category: "Land & Housing",
+    aliases: "land records pahani property record",
+    summary: "Open Telangana’s official state services listing for Record of Rights.",
+  },
+];
+
+const STATES = [
+  "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
+  "Chhattisgarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana",
+  "Himachal Pradesh", "Jammu and Kashmir", "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep",
+  "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Puducherry",
+  "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
+].sort((a, b) => a.localeCompare(b));
+const CATEGORIES = ["All services", "Identity & Certificates", "Civil Registration", "Land & Housing"];
+const STATE_SERVICES_URL = "https://www.telangana.gov.in/services/state-services/";
+const MEESEVA_SERVICES_URL = "https://www.telangana.gov.in/services/meeseva-services/";
+
+export function GovernmentServicesPanel() {
+  const [query, setQuery] = useState("");
+  const [state, setState] = useState("Telangana");
+  const [category, setCategory] = useState("All services");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const services = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    if (state !== "Telangana") return [];
+    return TELANGANA_SERVICES.filter((service) => {
+      const matchesCategory = category === "All services" || service.category === category;
+      const matchesQuery = !normalizedQuery || `${service.name} ${service.aliases} ${service.department} ${service.summary}`.toLowerCase().includes(normalizedQuery);
+      return matchesCategory && matchesQuery;
+    });
+  }, [category, query, state]);
+
+  const selectedService = TELANGANA_SERVICES.find((service) => service.id === selectedId);
+
+  return (
+    <section className="mx-auto max-w-6xl space-y-7 pb-10" aria-labelledby="government-services-title">
+      <div className="rounded-3xl bg-gradient-to-br from-primary to-primary-light p-7 text-primary-foreground shadow-lg md:p-9">
+        <div className="flex items-start gap-4">
+          <div className="rounded-2xl bg-white/15 p-3"><Building2 size={25} aria-hidden="true" /></div>
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] opacity-80">JanSetu · Government Services</p>
+            <h1 id="government-services-title" className="mt-2 text-3xl font-bold md:text-4xl">What service do you need?</h1>
+            <p className="mt-2 max-w-2xl text-sm opacity-90 md:text-base">Search by service name or describe what you need in everyday words. We’ll point you to the official source.</p>
+          </div>
+        </div>
+        <label className="mt-6 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-foreground shadow-sm">
+          <Search size={20} className="shrink-0 text-muted-foreground" aria-hidden="true" />
+          <span className="sr-only">Search government services</span>
+          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try “proof of address” or “birth certificate”" className="w-full bg-transparent outline-none placeholder:text-muted-foreground" />
+        </label>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+          <MapPin size={17} aria-hidden="true" />
+          <label htmlFor="services-state">Show services for</label>
+        </div>
+        <select id="services-state" value={state} onChange={(event) => setState(event.target.value)} className="rounded-xl border border-border bg-card px-4 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          {STATES.map((item) => <option key={item} value={item}>{item}</option>)}
+        </select>
+      </div>
+
+      <div className="flex gap-2 overflow-x-auto pb-1" aria-label="Service categories">
+        {CATEGORIES.map((item) => (
+          <button key={item} onClick={() => setCategory(item)} aria-pressed={category === item} className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${category === item ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:bg-muted"}`}>
+            {item}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-xl font-bold text-foreground">Services for {state}</h2>
+        {services.length > 0 && <span className="text-sm text-muted-foreground">{services.length} verified listings</span>}
+      </div>
+
+      {services.length ? (
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {services.map((service) => (
+            <button key={service.id} onClick={() => setSelectedId(service.id)} className="group rounded-2xl border border-border bg-card p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div className="flex items-start justify-between gap-3">
+                <span className="rounded-xl bg-primary/10 p-2.5 text-primary"><FileSearch size={20} aria-hidden="true" /></span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700"><BadgeCheck size={14} aria-hidden="true" /> Official source</span>
+              </div>
+              <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{service.category}</p>
+              <h3 className="mt-1 text-lg font-bold text-foreground group-hover:text-primary">{service.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
+              <p className="mt-4 text-xs text-muted-foreground">{service.department}</p>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center">
+          <FileSearch size={28} className="mx-auto text-muted-foreground" aria-hidden="true" />
+          <h3 className="mt-3 text-lg font-semibold">No verified services found</h3>
+          <p className="mx-auto mt-1 max-w-lg text-sm text-muted-foreground">There are no published listings for {state}{query ? ` matching “${query}”` : ""} yet. Choose Telangana or try another search.</p>
+        </div>
+      )}
+
+      {selectedService && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedId(null); }}>
+          <article role="dialog" aria-modal="true" aria-labelledby="service-detail-title" className="w-full max-w-xl rounded-t-3xl bg-card p-6 shadow-2xl sm:rounded-3xl md:p-8">
+            <div className="flex items-start justify-between gap-4">
+              <div><p className="text-sm font-semibold text-primary">{selectedService.category}</p><h2 id="service-detail-title" className="mt-1 text-2xl font-bold">{selectedService.name}</h2></div>
+              <button onClick={() => setSelectedId(null)} aria-label="Close service details" className="rounded-full p-2 text-muted-foreground hover:bg-muted"><X size={20} /></button>
+            </div>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{selectedService.summary}</p>
+            <dl className="mt-6 space-y-4 rounded-2xl bg-muted/50 p-4 text-sm">
+              <div><dt className="font-semibold">Jurisdiction</dt><dd className="mt-1 text-muted-foreground">Telangana state</dd></div>
+              <div><dt className="font-semibold">Responsible authority</dt><dd className="mt-1 text-muted-foreground">{selectedService.department}</dd></div>
+              <div><dt className="font-semibold">Last checked</dt><dd className="mt-1 text-muted-foreground">{VERIFIED_ON}</dd></div>
+            </dl>
+            <div className="mt-5 rounded-2xl border border-border p-4">
+              <p className="text-sm font-semibold">Official source</p>
+              <a href={selectedService.channelUrl || MEESEVA_SERVICES_URL} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-4">Open Telangana government service listing <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <p className="mt-2 text-xs text-muted-foreground">External site · Telangana Government. Application steps, fees, and processing times are not shown here unless confirmed by the authority.</p>
+            </div>
+            <a href={STATE_SERVICES_URL} target="_blank" rel="noreferrer" className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-center font-semibold text-primary-foreground hover:opacity-90">Continue to official service information <ArrowUpRight size={17} aria-hidden="true" /></a>
+          </article>
+        </div>
+      )}
+    </section>
+  );
+}

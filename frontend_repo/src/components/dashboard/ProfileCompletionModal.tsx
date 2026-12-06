@@ -36,6 +36,7 @@ export function ProfileCompletionModal() {
     const [otpSentTo, setOtpSentTo] = useState('');
     const [otpVerified, setOtpVerified] = useState(false);
     const [isOtpLoading, setIsOtpLoading] = useState(false);
+    const [profileError, setProfileError] = useState('');
     const [casteCertificateFile, setCasteCertificateFile] = useState<File | null>(null);
 
     const occupationLower = (formData.occupation || '').toLowerCase();
@@ -147,6 +148,7 @@ export function ProfileCompletionModal() {
             setOtpError('Please verify OTP before continuing.');
             return;
         }
+        setProfileError('');
 
         let resolvedCitizenId = smartIntakePrefill?.citizen_id || '';
         let resolvedMaskedAadhaar =
@@ -154,7 +156,6 @@ export function ProfileCompletionModal() {
             smartIntakePrefill?.aadhaar_masked ||
             'XXXX-XXXX-XXXX';
 
-        let lookupFailed = false;
         const cleanedRaw = (rawInput || '').trim();
         if ((cleanedRaw.length === 12 || cleanedRaw.length === 16) && /^\d+$/.test(cleanedRaw)) {
             try {
@@ -163,10 +164,12 @@ export function ProfileCompletionModal() {
                     resolvedCitizenId = (lookupRes as any).uid_token || lookupRes.citizen_id;
                     resolvedMaskedAadhaar = lookupRes.aadhaar_masked || resolvedMaskedAadhaar;
                 } else {
-                    lookupFailed = true;
+                    setProfileError('No citizen profile was found for this Aadhaar or VID. Check the number and try again.');
+                    return;
                 }
-            } catch {
-                lookupFailed = true;
+            } catch (err: any) {
+                setProfileError(err?.message || 'Could not look up this Aadhaar or VID. Please check it and try again.');
+                return;
             } finally {
                 // Immediately DISCARD the raw Aadhaar/VID from React state
                 setRawInput('');
@@ -174,10 +177,14 @@ export function ProfileCompletionModal() {
         } else {
             // DISCARD the raw Aadhaar from React state
             setRawInput('');
+            if (!resolvedCitizenId) {
+                setProfileError('Enter a 12-digit Aadhaar or 16-digit VID to find your existing citizen profile.');
+                return;
+            }
         }
 
-        if (lookupFailed || !resolvedCitizenId) {
-            setOtpError("Aadhaar verification failed. Please try again.");
+        if (!resolvedCitizenId) {
+            setProfileError('No citizen profile is available. Enter your Aadhaar or VID and try again.');
             return;
         }
 
@@ -253,13 +260,16 @@ export function ProfileCompletionModal() {
                 </div>
 
                 <form onSubmit={handleSubmit} className="p-6 space-y-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 items-start gap-4">
                         <input required name="name" value={formData.name} onChange={handleChange} placeholder="Name" className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border outline-none" />
                         <div className="space-y-1">
                             <input
                                 name="aadhaar"
                                 value={rawInput}
-                                onChange={(e) => setRawInput(e.target.value.replace(/\D/g, '').slice(0, 16))}
+                                onChange={(e) => {
+                                    setRawInput(e.target.value.replace(/\D/g, '').slice(0, 16));
+                                    setProfileError('');
+                                }}
                                 placeholder="Aadhaar (12 digits) or VID (16 digits)"
                                 autoComplete="off"
                                 inputMode="numeric"
@@ -321,7 +331,7 @@ export function ProfileCompletionModal() {
                             {otpInfo && <p className="text-[11px] text-emerald-600 font-semibold">{otpInfo}</p>}
                             {otpError && <p className="text-[11px] text-destructive font-semibold">{otpError}</p>}
                         </div>
-                        <input required type="number" min={0} max={120} name="age" value={formData.age} onChange={handleChange} placeholder="Age (0-120)" className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border outline-none" />
+                        <input required type="number" min={0} max={120} name="age" value={formData.age} onChange={handleChange} placeholder="Age (0-120)" className="w-full self-start h-fit px-4 py-3 rounded-xl bg-muted/50 border border-border outline-none" />
                         <select required name="state" value={formData.state} onChange={handleChange} className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border outline-none">
                             <option value="Telangana">Telangana</option>
                             <option value="Andhra Pradesh">Andhra Pradesh</option>
@@ -378,6 +388,7 @@ export function ProfileCompletionModal() {
                         </div>
                     )}
 
+                    {profileError && <p role="alert" className="text-sm text-destructive font-semibold">{profileError}</p>}
                     <button type="submit" disabled={isLoading} className="w-full py-4 rounded-xl bg-foreground text-background font-bold disabled:opacity-50">
                         {isLoading ? 'Checking eligibility...' : 'Find Eligible Schemes'}
                     </button>
