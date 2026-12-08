@@ -54,6 +54,56 @@ const TELANGANA_SERVICES: GovernmentService[] = [
     aliases: "land records pahani property record",
     summary: "Open Telangana’s official state services listing for Record of Rights.",
   },
+  {
+    id: "telangana-death-certificate",
+    name: "Death Certificate",
+    department: "Municipal Administration & Urban Development, Telangana",
+    category: "Civil Registration",
+    aliases: "death registration certificate deceased",
+    summary: "Find the official route to register a death and request its certificate.",
+  },
+  {
+    id: "telangana-driving-licence",
+    name: "Driving Licence",
+    department: "Transport Department, Telangana",
+    category: "Transport",
+    aliases: "learner license renewal duplicate address change",
+    summary: "View Telangana Transport Department guidance for learner and driving licences.",
+    channelUrl: "https://www.transport.telangana.gov.in/html/driving-licence.html",
+  },
+  {
+    id: "telangana-building-permit",
+    name: "Building or Development Permit",
+    department: "Municipal Administration & Urban Development, Telangana",
+    category: "Local & Municipal Services",
+    aliases: "building permission construction house plan approval",
+    summary: "Find the state listed application channel for building and development permission.",
+  },
+  {
+    id: "telangana-school-registration",
+    name: "School Registration",
+    department: "School Education Department, Telangana",
+    category: "Education",
+    aliases: "register a school school recognition education institution",
+    summary: "Open the state listed service for school registration and related approvals.",
+  },
+  {
+    id: "telangana-motor-transport-worker-registration",
+    name: "Motor Transport Worker Registration",
+    department: "Labour Department, Telangana",
+    category: "Business & Employment",
+    aliases: "labour registration transport worker license",
+    summary: "Find registration and licensing information for motor transport workers.",
+  },
+  {
+    id: "telangana-public-utility-forms",
+    name: "Public Utility Application Forms",
+    department: "Government of Telangana",
+    category: "Utilities",
+    aliases: "forms applications government certificates",
+    summary: "Browse official public utility forms published by the Telangana government.",
+    channelUrl: "https://www.telangana.gov.in/services/public-utility-forms/",
+  },
 ];
 
 const STATES = [
@@ -63,7 +113,7 @@ const STATES = [
   "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Puducherry",
   "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
 ].sort((a, b) => a.localeCompare(b));
-const CATEGORIES = ["All services", "Identity & Certificates", "Civil Registration", "Land & Housing"];
+const CATEGORIES = ["All services", ...Array.from(new Set(TELANGANA_SERVICES.map((service) => service.category)))];
 const STATE_SERVICES_URL = "https://www.telangana.gov.in/services/state-services/";
 const MEESEVA_SERVICES_URL = "https://www.telangana.gov.in/services/meeseva-services/";
 
@@ -132,7 +182,7 @@ export function GovernmentServicesPanel() {
             <button key={service.id} onClick={() => setSelectedId(service.id)} className="group rounded-2xl border border-border bg-card p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <div className="flex items-start justify-between gap-3">
                 <span className="rounded-xl bg-primary/10 p-2.5 text-primary"><FileSearch size={20} aria-hidden="true" /></span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700"><BadgeCheck size={14} aria-hidden="true" /> Official source</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700"><BadgeCheck size={14} aria-hidden="true" /> Official listing</span>
               </div>
               <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{service.category}</p>
               <h3 className="mt-1 text-lg font-bold text-foreground group-hover:text-primary">{service.name}</h3>
