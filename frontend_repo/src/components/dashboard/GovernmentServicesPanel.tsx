@@ -4,6 +4,7 @@ import { ArrowUpRight, BadgeCheck, Building2, FileSearch, MapPin, Search, X } fr
 const VERIFIED_ON = "7 Dec 2026";
 type GovernmentService = {
   id: string;
+  state?: string;
   name: string;
   department: string;
   category: string;
@@ -106,6 +107,63 @@ const TELANGANA_SERVICES: GovernmentService[] = [
   },
 ];
 
+const ANDHRA_PRADESH_SERVICES: GovernmentService[] = [
+  {
+    id: "andhra-income-certificate", state: "Andhra Pradesh",
+    name: "Income Certificate", department: "Revenue Department, Andhra Pradesh",
+    category: "Identity & Certificates", aliases: "income proof annual income certificate",
+    summary: "Apply for an income certificate through Andhra Pradesh MeeSeva.",
+  },
+  {
+    id: "andhra-integrated-certificate", state: "Andhra Pradesh",
+    name: "Integrated Certificate (Caste, Nativity & Date of Birth)", department: "Revenue Department, Andhra Pradesh",
+    category: "Identity & Certificates", aliases: "caste community nativity domicile date of birth certificate",
+    summary: "Request an integrated certificate through the state’s MeeSeva service channel.",
+  },
+  {
+    id: "andhra-family-member-certificate", state: "Andhra Pradesh",
+    name: "Family Member Certificate", department: "Revenue Department, Andhra Pradesh",
+    category: "Identity & Certificates", aliases: "family certificate legal heir family members",
+    summary: "Find the Revenue Department’s MeeSeva service for a family member certificate.",
+  },
+  {
+    id: "andhra-birth-certificate", state: "Andhra Pradesh",
+    name: "Birth Certificate", department: "Municipal Administration, Andhra Pradesh",
+    category: "Civil Registration", aliases: "birth registration child certificate",
+    summary: "Request a birth certificate through the relevant local body or MeeSeva channel.",
+    channelUrl: "https://cdma.ap.gov.in/services/online-services/",
+  },
+  {
+    id: "andhra-death-certificate", state: "Andhra Pradesh",
+    name: "Death Certificate", department: "Municipal Administration, Andhra Pradesh",
+    category: "Civil Registration", aliases: "death registration deceased certificate",
+    summary: "Request a death certificate through the relevant local body or MeeSeva channel.",
+    channelUrl: "https://cdma.ap.gov.in/services/online-services/",
+  },
+  {
+    id: "andhra-ration-card", state: "Andhra Pradesh",
+    name: "Ration Card Services", department: "Civil Supplies Department, Andhra Pradesh",
+    category: "Health & Social Services", aliases: "new ration card add member corrections household card",
+    summary: "Access listed services for ration card issue, corrections, and household changes.",
+  },
+  {
+    id: "andhra-land-records", state: "Andhra Pradesh",
+    name: "Land Records (MeeBhoomi)", department: "Revenue Department, Andhra Pradesh",
+    category: "Land & Housing", aliases: "adangal 1b pahani land ownership survey records",
+    summary: "View Andhra Pradesh land records and related Revenue services.",
+    channelUrl: "https://meebhoomi.ap.gov.in/",
+  },
+  {
+    id: "andhra-municipal-services", state: "Andhra Pradesh",
+    name: "Municipal Services", department: "Commissioner & Director of Municipal Administration, Andhra Pradesh",
+    category: "Local & Municipal Services", aliases: "property tax water charges trade license building permission marriage registration",
+    summary: "Browse municipal services including property tax, water charges, trade licences, and registrations.",
+    channelUrl: "https://cdma.ap.gov.in/services/online-services/",
+  },
+];
+
+const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES];
+
 const STATES = [
   "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
   "Chhattisgarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana",
@@ -113,9 +171,10 @@ const STATES = [
   "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Puducherry",
   "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
 ].sort((a, b) => a.localeCompare(b));
-const CATEGORIES = ["All services", ...Array.from(new Set(TELANGANA_SERVICES.map((service) => service.category)))];
+const CATEGORIES = ["All services", ...Array.from(new Set(ALL_SERVICES.map((service) => service.category)))];
 const STATE_SERVICES_URL = "https://www.telangana.gov.in/services/state-services/";
 const MEESEVA_SERVICES_URL = "https://www.telangana.gov.in/services/meeseva-services/";
+const ANDHRA_MEESEVA_URL = "https://onlineap.meeseva.gov.in/CitizenPortal/UserInterface/Citizen/Home.aspx";
 
 export function GovernmentServicesPanel() {
   const [query, setQuery] = useState("");
@@ -125,15 +184,17 @@ export function GovernmentServicesPanel() {
 
   const services = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    if (state !== "Telangana") return [];
-    return TELANGANA_SERVICES.filter((service) => {
+    return ALL_SERVICES.filter((service) => {
+      if ((service.state || "Telangana") !== state) return false;
       const matchesCategory = category === "All services" || service.category === category;
       const matchesQuery = !normalizedQuery || `${service.name} ${service.aliases} ${service.department} ${service.summary}`.toLowerCase().includes(normalizedQuery);
       return matchesCategory && matchesQuery;
     });
   }, [category, query, state]);
 
-  const selectedService = TELANGANA_SERVICES.find((service) => service.id === selectedId);
+  const selectedService = ALL_SERVICES.find((service) => service.id === selectedId);
+  const selectedState = selectedService?.state || "Telangana";
+  const officialServicesUrl = selectedState === "Andhra Pradesh" ? ANDHRA_MEESEVA_URL : MEESEVA_SERVICES_URL;
 
   return (
     <section className="mx-auto max-w-6xl space-y-7 pb-10" aria-labelledby="government-services-title">
@@ -173,7 +234,7 @@ export function GovernmentServicesPanel() {
 
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-xl font-bold text-foreground">Services for {state}</h2>
-        {services.length > 0 && <span className="text-sm text-muted-foreground">{services.length} verified listings</span>}
+        {services.length > 0 && <span className="text-sm text-muted-foreground">{services.length} listings</span>}
       </div>
 
       {services.length ? (
@@ -208,16 +269,16 @@ export function GovernmentServicesPanel() {
             </div>
             <p className="mt-4 leading-relaxed text-muted-foreground">{selectedService.summary}</p>
             <dl className="mt-6 space-y-4 rounded-2xl bg-muted/50 p-4 text-sm">
-              <div><dt className="font-semibold">Jurisdiction</dt><dd className="mt-1 text-muted-foreground">Telangana state</dd></div>
+              <div><dt className="font-semibold">Jurisdiction</dt><dd className="mt-1 text-muted-foreground">{selectedState}</dd></div>
               <div><dt className="font-semibold">Responsible authority</dt><dd className="mt-1 text-muted-foreground">{selectedService.department}</dd></div>
               <div><dt className="font-semibold">Last checked</dt><dd className="mt-1 text-muted-foreground">{VERIFIED_ON}</dd></div>
             </dl>
             <div className="mt-5 rounded-2xl border border-border p-4">
               <p className="text-sm font-semibold">Official source</p>
-              <a href={selectedService.channelUrl || MEESEVA_SERVICES_URL} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-4">Open Telangana government service listing <ArrowUpRight size={15} aria-hidden="true" /></a>
-              <p className="mt-2 text-xs text-muted-foreground">External site · Telangana Government. Application steps, fees, and processing times are not shown here unless confirmed by the authority.</p>
+              <a href={selectedService.channelUrl || officialServicesUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-4">Open {selectedState} government service listing <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <p className="mt-2 text-xs text-muted-foreground">External site · {selectedState} Government. Application steps, fees, and processing times are not shown here unless confirmed by the authority.</p>
             </div>
-            <a href={STATE_SERVICES_URL} target="_blank" rel="noreferrer" className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-center font-semibold text-primary-foreground hover:opacity-90">Continue to official service information <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href={selectedState === "Andhra Pradesh" ? ANDHRA_MEESEVA_URL : STATE_SERVICES_URL} target="_blank" rel="noreferrer" className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-center font-semibold text-primary-foreground hover:opacity-90">Continue to official service information <ArrowUpRight size={17} aria-hidden="true" /></a>
           </article>
         </div>
       )}
