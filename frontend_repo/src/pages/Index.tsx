@@ -31,7 +31,7 @@ const Index = () => {
 
   useEffect(() => {
     closeSchemeDetails();
-    if (userProfile && activeTab !== "Dashboard" && activeTab !== "All Schemes" && activeTab !== "Government Services") {
+    if (userProfile && activeTab !== "Dashboard" && activeTab !== "All Schemes" && activeTab !== "Karnataka Schemes" && activeTab !== "Government Services") {
       runQuery(`Show me details for ${activeTab}`);
     }
   }, [activeTab, userProfile]);
@@ -67,6 +67,8 @@ const Index = () => {
             <AllSchemesPanel />
           </div>
         );
+      case "Karnataka Schemes":
+        return <div className="max-w-5xl"><AllSchemesPanel stateFilter="Karnataka" /></div>;
       case "Government Services":
         return <GovernmentServicesPanel />;
       default:
@@ -81,7 +83,7 @@ const Index = () => {
         <LeftSidebar />
 
         <main className="flex-1 min-h-0 p-6 overflow-y-auto hide-scrollbar">
-          {activeTab !== "Eligibility" && activeTab !== "Claim Assistance" && activeTab !== "Insights" && activeTab !== "All Schemes" && activeTab !== "Government Services" && (
+          {activeTab !== "Eligibility" && activeTab !== "Claim Assistance" && activeTab !== "Insights" && activeTab !== "All Schemes" && activeTab !== "Karnataka Schemes" && activeTab !== "Government Services" && (
             <HeroSection showSearch={activeTab !== "Optimization"} />
           )}
           {renderContent()}

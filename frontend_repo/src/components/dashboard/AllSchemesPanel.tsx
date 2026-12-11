@@ -102,7 +102,7 @@ function governmentSubsidySummary(item: SchemeCatalogItem): { valueText: string;
   };
 }
 
-export function AllSchemesPanel() {
+export function AllSchemesPanel({ stateFilter }: { stateFilter?: string }) {
   const [catalog, setCatalog] = useState<SchemeCatalogResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -126,8 +126,11 @@ export function AllSchemesPanel() {
   }, []);
 
   const centralSchemes = catalog?.central_schemes || [];
-  const stateSchemes = catalog?.state_schemes || [];
-  const allSchemes = useMemo(() => [...centralSchemes, ...stateSchemes], [centralSchemes, stateSchemes]);
+  const stateSchemes = (catalog?.state_schemes || []).filter((scheme) =>
+    !stateFilter || scheme.required_states?.some((state) => state.toLowerCase() === stateFilter.toLowerCase())
+  );
+  const displayedCentralSchemes = stateFilter ? [] : centralSchemes;
+  const allSchemes = useMemo(() => [...displayedCentralSchemes, ...stateSchemes], [displayedCentralSchemes, stateSchemes]);
   const schemeById = useMemo(
     () => Object.fromEntries(allSchemes.map((s) => [s.policy_id, s])),
     [allSchemes]
@@ -136,8 +139,8 @@ export function AllSchemesPanel() {
   useEffect(() => {
     if (!allSchemes.length) return;
     if (selectedSchemeId && schemeById[selectedSchemeId]) return;
-    setSelectedSchemeId(centralSchemes[0]?.policy_id || stateSchemes[0]?.policy_id || "");
-  }, [allSchemes, schemeById, selectedSchemeId, centralSchemes, stateSchemes]);
+    setSelectedSchemeId(displayedCentralSchemes[0]?.policy_id || stateSchemes[0]?.policy_id || "");
+  }, [allSchemes, schemeById, selectedSchemeId, displayedCentralSchemes, stateSchemes]);
 
   const selectedScheme = selectedSchemeId ? schemeById[selectedSchemeId] : null;
   const selectedScope = selectedScheme?.scheme_scope === "Central" ? "Central" : "State";
@@ -169,9 +172,9 @@ export function AllSchemesPanel() {
     <section className="glass-card-hover premium-card p-5 h-full">
       <div className="flex items-start justify-between gap-2 mb-3">
         <div>
-          <h3 className="section-title">All Schemes</h3>
+          <h3 className="section-title">{stateFilter ? `${stateFilter} Schemes` : "All Schemes"}</h3>
           <p className="text-xs text-muted-foreground mt-1">
-            Total: {catalog?.total_schemes ?? 0} | Central: {centralSchemes.length} | State: {stateSchemes.length}
+            {stateFilter ? `State: ${stateSchemes.length}` : `Total: ${catalog?.total_schemes ?? 0} | Central: ${centralSchemes.length} | State: ${stateSchemes.length}`}
           </p>
         </div>
         <ListChecks size={18} className="text-primary" />
@@ -183,9 +186,9 @@ export function AllSchemesPanel() {
       {!isLoading && !error && (
         <div className="space-y-3 max-h-[72vh] overflow-y-auto hide-scrollbar pr-1">
           <div className="rounded-xl border border-border bg-card p-3">
-            <h4 className="text-sm font-bold text-foreground mb-2">Central Schemes ({centralSchemes.length})</h4>
-            <div className="max-h-36 overflow-y-auto hide-scrollbar space-y-1 pr-1">
-              {centralSchemes.map((scheme) => (
+            {!stateFilter && <h4 className="text-sm font-bold text-foreground mb-2">Central Schemes ({centralSchemes.length})</h4>}
+            {!stateFilter && <div className="max-h-36 overflow-y-auto hide-scrollbar space-y-1 pr-1">
+              {displayedCentralSchemes.map((scheme) => (
                 <button
                   key={scheme.policy_id}
                   type="button"
@@ -199,14 +202,14 @@ export function AllSchemesPanel() {
                   {scheme.name}
                 </button>
               ))}
-              {centralSchemes.length === 0 && (
+              {displayedCentralSchemes.length === 0 && (
                 <p className="text-xs text-muted-foreground">No central schemes found.</p>
               )}
-            </div>
+            </div>}
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3">
-            <h4 className="text-sm font-bold text-foreground mb-2">State Schemes ({stateSchemes.length})</h4>
+            <h4 className="text-sm font-bold text-foreground mb-2">{stateFilter ? `${stateFilter} Schemes` : "State Schemes"} ({stateSchemes.length})</h4>
             <div className="max-h-36 overflow-y-auto hide-scrollbar space-y-1 pr-1">
               {stateSchemes.map((scheme) => (
                 <button
