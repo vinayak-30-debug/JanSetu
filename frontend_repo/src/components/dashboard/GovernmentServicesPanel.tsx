@@ -162,7 +162,66 @@ const ANDHRA_PRADESH_SERVICES: GovernmentService[] = [
   },
 ];
 
-const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES];
+const DELHI_SERVICES: GovernmentService[] = [
+  {
+    id: "delhi-caste-certificate", state: "Delhi",
+    name: "Caste Certificate", department: "Department of Revenue, Delhi",
+    category: "Identity & Certificates", aliases: "sc st obc caste community certificate",
+    summary: "Apply for a caste certificate through Delhi e-District.",
+    channelUrl: "https://edistrict.delhi.gov.in/",
+  },
+  {
+    id: "delhi-income-certificate", state: "Delhi",
+    name: "Income and EWS Certificate", department: "Department of Revenue, Delhi",
+    category: "Identity & Certificates", aliases: "income proof economically weaker section assets certificate",
+    summary: "Apply for an income or Economically Weaker Section certificate through Delhi e-District.",
+    channelUrl: "https://revenue.delhi.gov.in/revenue/apply-online-certificates-1",
+  },
+  {
+    id: "delhi-domicile-certificate", state: "Delhi",
+    name: "Domicile / Residence Certificate", department: "Department of Revenue, Delhi",
+    category: "Identity & Certificates", aliases: "residence proof nativity address certificate",
+    summary: "Find the Delhi Revenue Department route for a domicile certificate.",
+    channelUrl: "https://edistrict.delhi.gov.in/",
+  },
+  {
+    id: "delhi-birth-death-registration", state: "Delhi",
+    name: "Birth and Death Registration", department: "Municipal Corporation of Delhi",
+    category: "Civil Registration", aliases: "birth certificate death certificate register birth death",
+    summary: "Access MCD registration and certificate services for births and deaths.",
+    channelUrl: "https://mcdonline.nic.in/portal/mService",
+  },
+  {
+    id: "delhi-marriage-registration", state: "Delhi",
+    name: "Marriage Registration Certificate", department: "Department of Revenue, Delhi",
+    category: "Civil Registration", aliases: "register marriage marriage certificate",
+    summary: "Apply for a marriage registration certificate through Delhi e-District.",
+    channelUrl: "https://edistrict.delhi.gov.in/",
+  },
+  {
+    id: "delhi-ration-card", state: "Delhi",
+    name: "Ration Card Services", department: "Department of Food, Supplies and Consumer Affairs, Delhi",
+    category: "Health & Social Services", aliases: "food security card new ration card add member change address e ration card",
+    summary: "Find Delhi ration card application, update, and e-Ration Card services.",
+    channelUrl: "https://nfs.delhi.gov.in/",
+  },
+  {
+    id: "delhi-property-tax-mutation", state: "Delhi",
+    name: "Property Tax and Mutation", department: "Municipal Corporation of Delhi",
+    category: "Land & Housing", aliases: "house tax property tax pay tax change name property records",
+    summary: "Access MCD property tax payment and mutation or change-of-name services.",
+    channelUrl: "https://mcdonline.nic.in/portal/mService",
+  },
+  {
+    id: "delhi-driving-licence", state: "Delhi",
+    name: "Driving Licence Services", department: "Transport Department, Delhi",
+    category: "Transport", aliases: "learner license renewal duplicate change address driving permit",
+    summary: "Apply for or manage a learner or driving licence using Delhi’s official transport route.",
+    channelUrl: "https://transport.delhi.gov.in/our-services/driving-license",
+  },
+];
+
+const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES, ...DELHI_SERVICES];
 
 const STATES = [
   "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
@@ -175,6 +234,7 @@ const CATEGORIES = ["All services", ...Array.from(new Set(ALL_SERVICES.map((serv
 const STATE_SERVICES_URL = "https://www.telangana.gov.in/services/state-services/";
 const MEESEVA_SERVICES_URL = "https://www.telangana.gov.in/services/meeseva-services/";
 const ANDHRA_MEESEVA_URL = "https://onlineap.meeseva.gov.in/CitizenPortal/UserInterface/Citizen/Home.aspx";
+const DELHI_SERVICES_URL = "https://delhi.gov.in/page/citizen-services";
 
 export function GovernmentServicesPanel() {
   const [query, setQuery] = useState("");
@@ -194,7 +254,9 @@ export function GovernmentServicesPanel() {
 
   const selectedService = ALL_SERVICES.find((service) => service.id === selectedId);
   const selectedState = selectedService?.state || "Telangana";
-  const officialServicesUrl = selectedState === "Andhra Pradesh" ? ANDHRA_MEESEVA_URL : MEESEVA_SERVICES_URL;
+  const officialServicesUrl = selectedState === "Andhra Pradesh"
+    ? ANDHRA_MEESEVA_URL
+    : selectedState === "Delhi" ? DELHI_SERVICES_URL : MEESEVA_SERVICES_URL;
 
   return (
     <section className="mx-auto max-w-6xl space-y-7 pb-10" aria-labelledby="government-services-title">
@@ -278,7 +340,7 @@ export function GovernmentServicesPanel() {
               <a href={selectedService.channelUrl || officialServicesUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-4">Open {selectedState} government service listing <ArrowUpRight size={15} aria-hidden="true" /></a>
               <p className="mt-2 text-xs text-muted-foreground">External site · {selectedState} Government. Application steps, fees, and processing times are not shown here unless confirmed by the authority.</p>
             </div>
-            <a href={selectedState === "Andhra Pradesh" ? ANDHRA_MEESEVA_URL : STATE_SERVICES_URL} target="_blank" rel="noreferrer" className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-center font-semibold text-primary-foreground hover:opacity-90">Continue to official service information <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href={selectedState === "Andhra Pradesh" ? ANDHRA_MEESEVA_URL : selectedState === "Delhi" ? DELHI_SERVICES_URL : STATE_SERVICES_URL} target="_blank" rel="noreferrer" className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-center font-semibold text-primary-foreground hover:opacity-90">Continue to official service information <ArrowUpRight size={17} aria-hidden="true" /></a>
           </article>
         </div>
       )}
