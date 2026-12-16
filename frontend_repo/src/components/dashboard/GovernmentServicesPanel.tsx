@@ -221,7 +221,45 @@ const DELHI_SERVICES: GovernmentService[] = [
   },
 ];
 
-const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES, ...DELHI_SERVICES];
+const UTTAR_PRADESH_SERVICES: GovernmentService[] = [
+  {
+    id: "uttar-pradesh-caste-certificate", state: "Uttar Pradesh",
+    name: "Caste Certificate", department: "Revenue Department, Uttar Pradesh",
+    category: "Identity & Certificates", aliases: "community certificate proof of caste sc st obc",
+    summary: "Apply for a caste certificate through Uttar Pradesh e-District.",
+    channelUrl: "https://edistrict.up.gov.in/",
+  },
+  {
+    id: "uttar-pradesh-income-certificate", state: "Uttar Pradesh",
+    name: "Income Certificate", department: "Revenue Department, Uttar Pradesh",
+    category: "Identity & Certificates", aliases: "proof of income income proof",
+    summary: "Apply for an income certificate through Uttar Pradesh e-District.",
+    channelUrl: "https://edistrict.up.gov.in/",
+  },
+  {
+    id: "uttar-pradesh-domicile-certificate", state: "Uttar Pradesh",
+    name: "Domicile Certificate", department: "Revenue Department, Uttar Pradesh",
+    category: "Identity & Certificates", aliases: "residence certificate address proof niwas praman patra",
+    summary: "Apply for a domicile certificate through Uttar Pradesh e-District.",
+    channelUrl: "https://edistrict.up.gov.in/",
+  },
+  {
+    id: "uttar-pradesh-khatauni", state: "Uttar Pradesh",
+    name: "Khatauni (Land Record) Application", department: "Revenue Department, Uttar Pradesh",
+    category: "Land & Housing", aliases: "land record khasra khatauni property record",
+    summary: "Find the official Uttar Pradesh service for requesting a copy of Khatauni.",
+    channelUrl: "https://edistrict.up.gov.in/",
+  },
+  {
+    id: "uttar-pradesh-solvency-certificate", state: "Uttar Pradesh",
+    name: "Solvency Certificate", department: "Revenue Department, Uttar Pradesh",
+    category: "Identity & Certificates", aliases: "financial solvency संपत्ति प्रमाणपत्र",
+    summary: "Apply for a solvency certificate through Uttar Pradesh e-District.",
+    channelUrl: "https://edistrict.up.gov.in/",
+  },
+];
+
+const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES, ...DELHI_SERVICES, ...UTTAR_PRADESH_SERVICES];
 
 const STATES = [
   "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
@@ -235,6 +273,7 @@ const STATE_SERVICES_URL = "https://www.telangana.gov.in/services/state-services
 const MEESEVA_SERVICES_URL = "https://www.telangana.gov.in/services/meeseva-services/";
 const ANDHRA_MEESEVA_URL = "https://onlineap.meeseva.gov.in/CitizenPortal/UserInterface/Citizen/Home.aspx";
 const DELHI_SERVICES_URL = "https://delhi.gov.in/page/citizen-services";
+const UTTAR_PRADESH_SERVICES_URL = "https://edistrict.up.gov.in/";
 
 export function GovernmentServicesPanel() {
   const [query, setQuery] = useState("");
@@ -256,7 +295,8 @@ export function GovernmentServicesPanel() {
   const selectedState = selectedService?.state || "Telangana";
   const officialServicesUrl = selectedState === "Andhra Pradesh"
     ? ANDHRA_MEESEVA_URL
-    : selectedState === "Delhi" ? DELHI_SERVICES_URL : MEESEVA_SERVICES_URL;
+    : selectedState === "Delhi" ? DELHI_SERVICES_URL
+      : selectedState === "Uttar Pradesh" ? UTTAR_PRADESH_SERVICES_URL : MEESEVA_SERVICES_URL;
 
   return (
     <section className="mx-auto max-w-6xl space-y-7 pb-10" aria-labelledby="government-services-title">
@@ -340,7 +380,7 @@ export function GovernmentServicesPanel() {
               <a href={selectedService.channelUrl || officialServicesUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-4">Open {selectedState} government service listing <ArrowUpRight size={15} aria-hidden="true" /></a>
               <p className="mt-2 text-xs text-muted-foreground">External site · {selectedState} Government. Application steps, fees, and processing times are not shown here unless confirmed by the authority.</p>
             </div>
-            <a href={selectedState === "Andhra Pradesh" ? ANDHRA_MEESEVA_URL : selectedState === "Delhi" ? DELHI_SERVICES_URL : STATE_SERVICES_URL} target="_blank" rel="noreferrer" className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-center font-semibold text-primary-foreground hover:opacity-90">Continue to official service information <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href={officialServicesUrl} target="_blank" rel="noreferrer" className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-center font-semibold text-primary-foreground hover:opacity-90">Continue to official service information <ArrowUpRight size={17} aria-hidden="true" /></a>
           </article>
         </div>
       )}
