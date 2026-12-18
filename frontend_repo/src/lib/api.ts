@@ -24,8 +24,9 @@ async function parseJsonSafe(res: Response): Promise<any> {
 }
 
 export interface CitizenProfile {
+  citizen_id?: string;
   name: string;
-  aadhaar_no: string;
+  aadhaar_no?: string;
   uid_token?: string;
   aadhaar_masked?: string;
   id_type?: string;
@@ -104,23 +105,6 @@ export interface SchemeCatalogResponse {
   state_schemes: SchemeCatalogItem[];
 }
 
-export const mockQueryResponse: QueryResponse = {
-  eligible_policies: 5,
-  eligible_schemes: [],
-  not_eligible_schemes: [],
-  monthly_benefit_value: 5000,
-  ml_prediction: {
-    approval_likelihood: 0.85,
-  },
-  decision_output: {
-    document_advice: ["Aadhaar", "Income Certificate"],
-  },
-  explanation: "You are highly eligible for the PM-Kisan scheme.",
-  reasoning_details:
-    "AI analyzed your profile and matched it with agricultural ministry data...",
-  recommended_schemes: [],
-};
-
 export async function fetchCitizenProfile(
   identifier: string
 ): Promise<CitizenProfile> {
@@ -133,6 +117,7 @@ export async function fetchCitizenProfile(
 
   const res = await fetch(`${API_BASE}/citizen/lookup`, {
     method: "POST",
+    credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
@@ -146,7 +131,7 @@ export async function fetchCitizenProfile(
 export async function submitQuery(
   query: string,
   profile?: CitizenProfile | null,
-  aadhaar_no?: string
+  citizenId?: string
 ): Promise<QueryResponse> {
 
   // ✅ Always send a valid profile to backend
@@ -158,7 +143,6 @@ export async function submitQuery(
         occupation: profile.occupation,
         state: profile.state,
         caste: profile.caste,
-        aadhaar_no: profile.aadhaar_no,
         phone: profile.phone,
         age: profile.age,
         gender: profile.gender,
@@ -179,15 +163,19 @@ export async function submitQuery(
 
   const res = await fetch(`${API_BASE}/query`, {
     method: "POST",
+    credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       query,
       profile: safeProfile,
-      aadhaar_no: aadhaar_no || ""
+      citizen_id: citizenId || profile?.citizen_id || ""
     }),
   });
 
-  if (!res.ok) throw new Error("Failed to submit query");
+  if (!res.ok) {
+    const errorData = await parseJsonSafe(res);
+    throw new Error(errorData?.detail || `Eligibility request failed (${res.status})`);
+  }
 
   const data = await res.json();
 
@@ -223,19 +211,6 @@ export async function submitQuery(
     )
   };
 }
-
-export const mockProfile: CitizenProfile = {
-  name: "Rohit",
-  aadhaar_no: "123456789012",
-  age: 29,
-  ration_card: "White Card",
-  monthly_income: 20000,
-  annual_income: 240000,
-  occupation: "Self-employed",
-  language: "English",
-  state: "Andhra Pradesh",
-  caste: "General"
-};
 
 export async function getLLMMode(): Promise<LLMMode> {
   const res = await fetch(`${API_BASE}/llm/mode`);
@@ -303,6 +278,7 @@ export async function verifyRegistrationOtp(
   try {
     res = await fetch(`${API_BASE}/auth/verify-otp`, {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ phone, code, aadhaar_no, consent }),
     });

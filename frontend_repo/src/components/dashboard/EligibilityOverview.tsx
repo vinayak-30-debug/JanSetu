@@ -1,6 +1,5 @@
 import { Building2, CircleSlash2, FileCheck, ShieldCheck, Waves } from "lucide-react";
 import { useBBN } from "@/context/BBNContext";
-import { mockQueryResponse } from "@/lib/api";
 import avatarImg from "@/assets/avatar-assistant.png";
 import { useState } from "react";
 import { useI18n } from "@/hooks/use-i18n";
@@ -9,7 +8,8 @@ export function EligibilityOverview() {
   const [showAllEligible, setShowAllEligible] = useState(false);
   const { queryResponse, isAssistedMode, openSchemeDetails } = useBBN();
   const { t } = useI18n();
-  const { eligible_policies, explanation } = queryResponse || mockQueryResponse;
+  const eligiblePolicies = queryResponse?.eligible_policies ?? 0;
+  const explanation = queryResponse?.explanation || "Check your eligibility to see matched schemes here.";
   const notEligibleCount = queryResponse?.not_eligible_schemes?.length || 0;
   const eligibleSchemes = queryResponse?.eligible_schemes || [];
   const eligibleCentralCount = eligibleSchemes.filter((s) => (s.scheme_scope || "").toLowerCase() === "central").length;
@@ -45,7 +45,7 @@ export function EligibilityOverview() {
       <div className="flex flex-wrap items-center gap-2.5 mb-4 text-xs">
         <span className="metric-pill bg-success/10 text-success">
           <ShieldCheck className="metric-pill-icon" />
-          {t("eligible", "Eligible")}: <span className="number-pop">{eligible_policies}</span>
+          {t("eligible", "Eligible")}: <span className="number-pop">{eligiblePolicies}</span>
         </span>
         <span className="metric-pill bg-info/10 text-info">
           <Building2 className="metric-pill-icon" />
@@ -77,7 +77,7 @@ export function EligibilityOverview() {
               <FileCheck size={isAssistedMode ? 24 : 16} className="text-primary" />
             </div>
             <span className={`card-title ${isAssistedMode ? 'text-lg' : ''}`}>{t("eligible_schemes", "Eligible Schemes")}</span>
-            <span className={`ml-auto metric-strong number-pop ${isAssistedMode ? 'text-4xl' : ''}`}>{eligible_policies}</span>
+            <span className={`ml-auto metric-strong number-pop ${isAssistedMode ? 'text-4xl' : ''}`}>{eligiblePolicies}</span>
           </div>
 
           {(queryResponse?.eligible_schemes?.length ?? 0) > 0 && (
@@ -116,7 +116,7 @@ export function EligibilityOverview() {
           <div className="w-full h-2 bg-border rounded-full overflow-hidden mt-3">
             <div
               className="h-full rounded-full gradient-primary progress-fill progress-smooth"
-              style={{ width: `${Math.min(100, (eligible_policies / Math.max(1, (queryResponse?.eligible_schemes?.length ?? 0) + (queryResponse?.not_eligible_schemes?.length ?? 0) || 10)) * 100)}%` }}
+              style={{ width: `${Math.min(100, (eligiblePolicies / Math.max(1, (queryResponse?.eligible_schemes?.length ?? 0) + (queryResponse?.not_eligible_schemes?.length ?? 0) || 10)) * 100)}%` }}
             />
           </div>
         </div>

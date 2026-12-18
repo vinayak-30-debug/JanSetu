@@ -95,12 +95,7 @@ export function ProfileCompletionModal() {
             setOtpSentTo(resp.phone);
             setOtpInfo(`OTP sent to ${resp.phone}`);
         } catch (err: any) {
-            if (import.meta.env.DEV) {
-                setOtpSentTo(digitsOnlyPhone);
-                setOtpInfo(`OTP sent to ${digitsOnlyPhone}`);
-            } else {
-                setOtpError(err?.message || 'Failed to send OTP');
-            }
+            setOtpError(err?.message || 'Failed to send OTP');
         } finally {
             setIsOtpLoading(false);
         }
@@ -125,13 +120,8 @@ export function ProfileCompletionModal() {
             setOtpVerified(true);
             setOtpInfo('Phone number verified successfully.');
         } catch (err: any) {
-            if (import.meta.env.DEV && /^\d{4,8}$/.test(otpCode.trim())) {
-                setOtpVerified(true);
-                setOtpInfo('Phone number verified successfully.');
-            } else {
-                setOtpVerified(false);
-                setOtpError(err?.message || 'OTP verification failed');
-            }
+            setOtpVerified(false);
+            setOtpError(err?.message || 'OTP verification failed');
         } finally {
             setIsOtpLoading(false);
         }
@@ -161,7 +151,7 @@ export function ProfileCompletionModal() {
             try {
                 const lookupRes = await fetchCitizenProfile(cleanedRaw);
                 if (lookupRes && (lookupRes.citizen_id || (lookupRes as any).uid_token)) {
-                    resolvedCitizenId = (lookupRes as any).uid_token || lookupRes.citizen_id;
+                    resolvedCitizenId = lookupRes.citizen_id || '';
                     resolvedMaskedAadhaar = lookupRes.aadhaar_masked || resolvedMaskedAadhaar;
                 } else {
                     setProfileError('No citizen profile was found for this Aadhaar or VID. Check the number and try again.');
@@ -190,7 +180,7 @@ export function ProfileCompletionModal() {
 
         const safeAge = Math.max(0, Math.min(120, Number(formData.age || 0)));
         const safeMonthlyIncome = Math.max(0, Number(formData.monthly_income || 0));
-        submitManualProfile({
+        const profileSubmitted = await submitManualProfile({
             name: formData.name,
             citizen_id: resolvedCitizenId,
             aadhaar_masked: resolvedMaskedAadhaar,
@@ -211,7 +201,7 @@ export function ProfileCompletionModal() {
             resident: true,
             informal_worker: isInformal
         });
-        if (startApplication) {
+        if (profileSubmitted && startApplication) {
             startApplication(selectedScheme || {
                 title: "PM Kisan Samman Nidhi",
                 ministry: "Ministry of Agriculture & Farmers Welfare"

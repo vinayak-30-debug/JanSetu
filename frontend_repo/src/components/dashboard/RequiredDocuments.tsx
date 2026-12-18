@@ -1,6 +1,5 @@
 import { CheckSquare, FileText } from "lucide-react";
 import { useBBN } from "@/context/BBNContext";
-import { mockQueryResponse } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
 import { useI18n } from "@/hooks/use-i18n";
 
@@ -9,7 +8,7 @@ export function RequiredDocuments() {
   const { toast } = useToast();
   const { t } = useI18n();
 
-  const documents = queryResponse?.decision_output.document_advice || mockQueryResponse.decision_output.document_advice;
+  const documents = queryResponse?.decision_output?.document_advice || [];
 
   const handleClaimGuide = () => {
     toast({
@@ -23,12 +22,12 @@ export function RequiredDocuments() {
       <h3 className={`card-title mb-4 ${isAssistedMode ? 'text-xl' : ''}`}>{t("required_documents", "Required Documents")}</h3>
 
       <div className="space-y-2.5">
-        {documents.map((doc) => (
+        {documents.length ? documents.map((doc) => (
           <div key={doc} className="flex items-center gap-2.5">
             <CheckSquare size={isAssistedMode ? 20 : 16} className="text-success flex-shrink-0" />
             <span className={`body-copy text-foreground ${isAssistedMode ? 'text-base' : ''}`}>{doc}</span>
           </div>
-        ))}
+        )) : <p className="body-copy text-muted-foreground">Run an eligibility check to get a document checklist.</p>}
       </div>
 
       <button

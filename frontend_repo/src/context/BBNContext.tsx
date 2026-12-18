@@ -4,8 +4,6 @@ import {
     QueryResponse,
     fetchCitizenProfile,
     submitQuery,
-    mockProfile,
-    mockQueryResponse,
     LLMMode,
     getLLMMode,
     setLLMMode
@@ -36,7 +34,7 @@ interface BBNContextType {
     setShowProfileCompletion: (show: boolean) => void;
     openSmartIntake: (prefill?: Partial<CitizenProfile> | null) => void;
     setAadhaar: (aadhaar: string) => Promise<void>;
-    submitManualProfile: (profile: CitizenProfile) => void;
+    submitManualProfile: (profile: CitizenProfile) => Promise<boolean>;
     runQuery: (
         query: string,
         simulate?: boolean,
@@ -414,7 +412,7 @@ export const BBNProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
         try {
             const profile = await fetchCitizenProfile(normalizedAadhaar);
-            const resolvedId = profile.uid_token || profile.citizen_id || "";
+            const resolvedId = profile.citizen_id || "";
             setActiveCitizenId(resolvedId);
             setUserProfile(profile);
             const initialResponse = await submitQuery("What benefits am I eligible for?", profile, resolvedId);
@@ -441,19 +439,21 @@ export const BBNProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
             setShowProfileCompletion(false);
         } catch (err: any) {
-            // If Aadhaar not found, show the profile completion modal
-            setUserProfile(null);
-            setQueryResponse(null);
-            setSelectedScheme(null);
-            openSmartIntake({ aadhaar_masked: "XXXX-XXXX-XXXX", citizen_id: "", name: "", age: 0, ration_card: "None", monthly_income: 0, occupation: "", language: "English", state: "", caste: "General" });
-            setError("Verify the Aadhaar-linked mobile number to securely access your profile, or complete your profile.");
+            const message = err?.message || "Could not load your profile. Please retry.";
+            if (message.includes("Aadhaar verification session")) {
+                openSmartIntake({ aadhaar_masked: "XXXX-XXXX-XXXX", name: "", age: 0, ration_card: "None", monthly_income: 0, occupation: "", language: "English", state: "", caste: "General" });
+                setError("Verify your Aadhaar linked phone in the profile form, then retry the lookup.");
+            } else {
+                setError(message);
+            }
         } finally {
             setIsLoading(false);
         }
     };
 
-    const submitManualProfile = async (profile: CitizenProfile) => {
+    const submitManualProfile = async (profile: CitizenProfile): Promise<boolean> => {
         setIsLoading(true);
+        setError(null);
         try {
             const normalizedProfile = {
                 ...profile,
@@ -487,8 +487,10 @@ export const BBNProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
             setShowProfileCompletion(false);
             setError(null);
+            return true;
         } catch (err: any) {
-            setError("Failed to determine eligibility with provided data.");
+            setError(err?.message || "Failed to determine eligibility with provided data.");
+            return false;
         } finally {
             setIsLoading(false);
         }
@@ -496,44 +498,11 @@ export const BBNProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
     const runQuery = async (
         query: string,
-        simulate: boolean = false,
+        _simulate: boolean = false,
         profileOverride: CitizenProfile | null = null,
         aadhaarOverride: string = ""
     ) => {
         try {
-            if (simulate) {
-                const baseResponse = queryResponse || mockQueryResponse;
-                const currentLikelihood = baseResponse?.ml_prediction?.approval_likelihood ?? 0.5;
-                const queryLower = (query || "").toLowerCase();
-                const categoryBoost =
-                    queryLower.includes("health") ? 0.08 :
-                        queryLower.includes("pension") ? 0.06 :
-                            queryLower.includes("education") ? 0.05 :
-                                queryLower.includes("ration") ? 0.04 : 0.03;
-                const jitter = Math.random() * 0.04;
-                const simulatedLikelihood = Math.min(
-                    0.98,
-                    Math.max(0.1, currentLikelihood + categoryBoost + jitter)
-                );
-
-                const currentMonthly = Number(
-                    String(baseResponse?.monthly_benefit_value ?? 0).replace(/[^\d.]/g, "")
-                ) || 0;
-                const simulatedMonthly = Math.round(currentMonthly * (1 + categoryBoost / 2));
-
-                const simulatedResponse: QueryResponse = {
-                    ...baseResponse,
-                    monthly_benefit_value: simulatedMonthly,
-                    ml_prediction: {
-                        ...baseResponse.ml_prediction,
-                        approval_likelihood: simulatedLikelihood
-                    },
-                    explanation: `Simulation completed for: ${query}`
-                };
-                setQueryResponse(simulatedResponse);
-                return;
-            }
-
             setIsLoading(true);
             setError(null);
             const effectiveProfile = profileOverride || userProfile;
@@ -583,6 +552,7 @@ export const BBNProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
     const resetAll = () => {
         setUserProfile(null);
+        setActiveCitizenId("");
         setSmartIntakePrefill(null);
         setQueryResponse(null);
         setError(null);

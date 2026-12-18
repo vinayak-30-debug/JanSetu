@@ -121,8 +121,10 @@ export function ClaimAssistance() {
     Number(userProfile?.age || 0) > 0,
   ];
   const profileCompleteness = profileSignals.filter(Boolean).length / profileSignals.length;
-  const modelLikelihood = queryResponse?.ml_prediction?.approval_likelihood ?? 0.75;
-  const successProbability = Math.round((modelLikelihood * 0.5 + docReadiness * 0.35 + profileCompleteness * 0.15) * 100);
+  const modelLikelihood = queryResponse?.ml_prediction?.approval_likelihood;
+  const successProbability = modelLikelihood == null
+    ? null
+    : Math.round((modelLikelihood * 0.5 + docReadiness * 0.35 + profileCompleteness * 0.15) * 100);
 
   const reasons: ReasonItem[] = [
     {
@@ -154,7 +156,7 @@ export function ClaimAssistance() {
 
   const radius = 52;
   const circumference = 2 * Math.PI * radius;
-  const strokeOffset = circumference - (successProbability / 100) * circumference;
+  const strokeOffset = circumference - ((successProbability ?? 0) / 100) * circumference;
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
@@ -300,7 +302,7 @@ export function ClaimAssistance() {
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <p className="text-4xl font-extrabold text-primary">{successProbability}%</p>
+              <p className="text-4xl font-extrabold text-primary">{successProbability == null ? "—" : `${successProbability}%`}</p>
               <p className="text-xs text-muted-foreground">{t("probability", "Probability")}</p>
             </div>
           </div>

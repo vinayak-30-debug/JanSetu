@@ -1,5 +1,4 @@
 import { useBBN } from "@/context/BBNContext";
-import { mockQueryResponse, mockProfile } from "@/lib/api";
 import { ShieldPlus, BookOpen, Landmark, HeartPulse } from "lucide-react";
 import {
   Select,
@@ -24,10 +23,10 @@ export function SimulatorGauge() {
     ? selectedScheme?.title
     : simulatorBenefits[0].label;
 
-  const probability = queryResponse?.ml_prediction.approval_likelihood ?? mockQueryResponse.ml_prediction.approval_likelihood;
+  const probability = queryResponse?.ml_prediction?.approval_likelihood;
   const percent = Math.round(probability * 100);
   const circumference = 2 * Math.PI * 45;
-  const offset = circumference - (probability * circumference);
+  const offset = circumference - ((probability ?? 0) * circumference);
 
   const handleSimulate = () => {
     if (selectedScheme) {
@@ -108,7 +107,7 @@ export function SimulatorGauge() {
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className={`metric-strong ${isAssistedMode ? 'text-3xl' : 'text-[26px]'}`}>{percent}%</span>
+            <span className={`metric-strong ${isAssistedMode ? 'text-3xl' : 'text-[26px]'}`}>{probability == null ? "—" : `${percent}%`}</span>
             <span className="scheme-chip text-muted-foreground">{t("probability", "Probability")}</span>
           </div>
           <div className={`absolute top-0 right-0 w-2.5 h-2.5 rounded-full bg-success ${isLoading ? 'animate-ping' : 'pulse-live'}`} />
@@ -117,7 +116,7 @@ export function SimulatorGauge() {
 
       <button
         onClick={handleSimulate}
-        disabled={isLoading}
+        disabled={isLoading || !queryResponse}
         className={`w-full mt-3 py-2.5 rounded-xl gradient-primary claim-cta text-primary-foreground font-bold transition-all hover:opacity-95 disabled:opacity-50 ${isAssistedMode ? 'text-lg py-4' : 'text-sm'
           }`}
       >

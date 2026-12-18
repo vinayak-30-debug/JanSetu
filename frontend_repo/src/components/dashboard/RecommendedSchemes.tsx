@@ -1,12 +1,11 @@
 import { useBBN } from "@/context/BBNContext";
-import { mockQueryResponse } from "@/lib/api";
 import { ShieldCheck } from "lucide-react";
 import { useI18n } from "@/hooks/use-i18n";
 
 export function RecommendedSchemes() {
   const { queryResponse, isAssistedMode, userProfile, setSelectedScheme } = useBBN();
   const { t } = useI18n();
-  const schemes = queryResponse?.not_eligible_schemes || mockQueryResponse.not_eligible_schemes;
+  const schemes = queryResponse?.not_eligible_schemes || [];
   const centralCount = schemes.filter((s) => (s.scheme_scope || "").toLowerCase() === "central").length;
   const selectedState = (userProfile?.state || "").trim().toLowerCase();
   const stateSchemesRaw = schemes.filter((s) => {

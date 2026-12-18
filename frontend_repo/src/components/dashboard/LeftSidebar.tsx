@@ -5,7 +5,6 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useBBN } from "@/context/BBNContext";
-import { mockProfile } from "@/lib/api";
 import { useI18n } from "@/hooks/use-i18n";
 
 const quickLinks = [
@@ -35,7 +34,7 @@ export function LeftSidebar() {
   } = useBBN();
   const { t } = useI18n();
 
-  const displayProfile = profile || mockProfile;
+  const displayProfile = profile;
 
   return (
     <aside className={`w-[280px] shrink-0 h-full gradient-sidebar flex flex-col min-h-0 overflow-hidden transition-all py-4 ${isAssistedMode ? 'scale-105 origin-left' : ''}`}>
@@ -89,31 +88,31 @@ export function LeftSidebar() {
           <div className={`ml-6 mt-1.5 space-y-1.5 text-primary-light animate-fade-in ${isAssistedMode ? 'text-sm' : 'text-xs'}`}>
             <div className="flex justify-between py-1.5 px-2">
               <span>{t("age", "Age")}:</span>
-              <span className="text-sidebar-foreground sidebar-item-text">{displayProfile.age || "N/A"}</span>
+              <span className="text-sidebar-foreground sidebar-item-text">{displayProfile?.age || "N/A"}</span>
             </div>
             <div className="flex justify-between py-1.5 px-2">
               <span>{t("state", "State")}:</span>
-              <span className="text-sidebar-foreground sidebar-item-text">{displayProfile.state || "N/A"}</span>
+              <span className="text-sidebar-foreground sidebar-item-text">{displayProfile?.state || "N/A"}</span>
             </div>
             <div className="flex justify-between py-1.5 px-2">
               <span>{t("caste", "Caste Category")}:</span>
-              <span className="text-sidebar-foreground sidebar-item-text">{displayProfile.caste || "N/A"}</span>
+              <span className="text-sidebar-foreground sidebar-item-text">{displayProfile?.caste || "N/A"}</span>
             </div>
             <div className="flex justify-between py-1.5 px-2">
               <span>{t("ration_card", "Ration Card")}:</span>
-              <span className="text-sidebar-foreground sidebar-item-text">{displayProfile.ration_card}</span>
+              <span className="text-sidebar-foreground sidebar-item-text">{displayProfile?.ration_card || "N/A"}</span>
             </div>
             <div className="flex justify-between py-1.5 px-2">
               <span>{t("monthly_income", "Monthly Income")}:</span>
-              <span className="text-sidebar-foreground sidebar-item-text">Rs {displayProfile.monthly_income.toLocaleString()}</span>
+              <span className="text-sidebar-foreground sidebar-item-text">{displayProfile ? `Rs ${Number(displayProfile.monthly_income || 0).toLocaleString()}` : "N/A"}</span>
             </div>
             <div className="flex justify-between py-1.5 px-2">
               <span>{t("annual_income", "Annual Income")}:</span>
-              <span className="text-sidebar-foreground sidebar-item-text">Rs {Number(displayProfile.annual_income ?? (Number(displayProfile.monthly_income || 0) * 12)).toLocaleString()}</span>
+              <span className="text-sidebar-foreground sidebar-item-text">{displayProfile ? `Rs ${Number(displayProfile.annual_income ?? (Number(displayProfile.monthly_income || 0) * 12)).toLocaleString()}` : "N/A"}</span>
             </div>
             <div className="flex justify-between py-1.5 px-2">
               <span>{t("occupation", "Occupation")}:</span>
-              <span className="text-sidebar-foreground sidebar-item-text">{displayProfile.occupation}</span>
+              <span className="text-sidebar-foreground sidebar-item-text">{displayProfile?.occupation || "N/A"}</span>
             </div>
           </div>
         )}

@@ -1,7 +1,6 @@
 import { Search, Mic, ShieldCheck, Lock } from "lucide-react";
 import { useState } from "react";
 import { useBBN } from "@/context/BBNContext";
-import { mockProfile } from "@/lib/api";
 import { useI18n } from "@/hooks/use-i18n";
 
 const KNOWN_STATES = [
@@ -96,8 +95,8 @@ export function HeroSection({ showSearch = true }: HeroSectionProps) {
     if (extractedOccupation || extractedState) {
       // Open Smart Intake and auto-fill parsed fields from statement.
       openSmartIntake({
-        occupation: extractedOccupation || mockProfile.occupation,
-        state: extractedState || mockProfile.state,
+        occupation: extractedOccupation || "",
+        state: extractedState || "",
       });
       return;
     }
