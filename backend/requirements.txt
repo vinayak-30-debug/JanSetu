@@ -9,6 +9,7 @@ openai
 google-generativeai
 faiss-cpu
 sentence-transformers
+scikit-learn
 numpy
 twilio
 cryptography

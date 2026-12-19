@@ -1,120 +1,106 @@
-# JanSetu 🌍 — Bharat Benefits Navigator (BBN)
+﻿# JanSetu: Bharat Benefits Navigator
 
-**Closing the "Discovery to Accessibility" gap in Indian government welfare schemes — using AI-driven reasoning, predictive analytics, and an inclusion-first design.**
+JanSetu helps people explore government welfare schemes, check profile-based eligibility, and review suggested documents. The repository contains a FastAPI backend, a React and Vite frontend, and a local JSON policy and citizen demo dataset.
 
-[![Status](https://img.shields.io/badge/status-hackathon--ready-brightgreen)](#)
-[![Python](https://img.shields.io/badge/backend-FastAPI%20%7C%20Python%203.12-009688)](#)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+## What is implemented
 
----
+- Scheme search and eligibility checks using the bundled policy data and rule engine.
+- An optional LLM explanation layer with online and offline modes.
+- Citizen lookup through a tokenized identifier flow, with OTP verification for Aadhaar-linked lookup.
+- A dashboard for eligible schemes, document advice, recommendations, and claim readiness.
+- A seeded scikit-learn predictor. Its score is based on synthetic sample data and is illustrative; it is not trained on real claim outcomes and must not be treated as an approval guarantee.
 
-## 🚩 The Problem
+The demo registry and policy files are sample data. Do not load real Aadhaar or other sensitive citizen data into this project without a security and privacy review.
 
-Millions of eligible citizens miss out on government welfare schemes every year — not because the schemes don't exist, but because:
-- Eligibility rules are buried in dense legal/policy language
-- There's no single place to check eligibility across state + central schemes
-- Low digital literacy and rural/elderly users are locked out of complex web portals
-- Even when eligible, applicants don't know which documents they're missing
+## Project layout
 
-**JanSetu (BBN)** solves this discovery-to-accessibility gap end-to-end: from eligibility detection to a "ready-to-apply" checklist.
+- `backend/app`: API, eligibility and decision logic, authentication, and Aadhaar vault code.
+- `backend/data`: local citizen and policy data, including state and central schemes.
+- `frontend_repo`: React, TypeScript, and Vite web app.
 
-## ✨ Key Features
+## Requirements
 
-- 🧠 **Multi-LLM Intelligence Core** — Google Gemini handles real-time intent detection and routes queries to the right welfare category; OpenRouter's GPT-OSS-120B acts as a deep-reasoning layer that deliberates over eligibility rules (age, income, occupation, state) and exposes its reasoning for full transparency.
-- 🪪 **Nationwide Citizen Registry** — a synthetic database of 3,601 citizens across all 36 Indian states/UTs, with secure Aadhaar-based lookup that auto-populates a user's profile to eliminate form-filling friction.
-- ♿ **Inclusion & Accessibility Layer** — a Pathway Detector distinguishes between "Citizen Direct" and "Assisted Mode" users, simplifying government jargon into icon-driven steps for rural and elderly citizens with low digital literacy.
-- 📊 **Predictive ML Suite** — a RandomForest-based Success Predictor (scikit-learn) forecasts approval likelihood, and an Economic Impact Forecaster estimates the socio-economic "uplift" a scheme would provide to a given individual.
-- 📋 **Ready-to-Apply (RTA) Ecosystem** — combines eligibility, document readiness, and optimization data into a unique BBN Case ID with an auto-generated missing-document checklist, ready to take to a MeeSeva center.
+- Python 3.10 or newer.
+- Node.js and npm.
+- Twilio Verify credentials to use the OTP flow.
+- MongoDB is optional for local development; the backend can use its bundled JSON data when MongoDB is disabled or unavailable.
+- An LLM API key is optional. Offline mode does not need one.
 
-## 🧑‍🌾 Example: The Hero Journey
+## Run the backend
 
-> Rohit Nair, a 65-year-old farmer from Kerala, can't navigate complex web portals.
->
-> 1. BBN detects his senior status and switches to **Assisted Mode**.
-> 2. The reasoning engine evaluates: *"User age 65 > limit 60. Occupation: Farmer. Conclusion: Eligible for PM-KISAN."*
-> 3. Instead of legal text, Rohit sees: **✅ "You are eligible for ₹6,000 yearly income support."**
-> 4. BBN predicts an **88% success rate** and hands him a 3-step action plan for his nearest center.
+Run these commands from the repository root:
 
-## 🏗️ Architecture
-
-```
-┌────────────────────┐      ┌──────────────────────────┐      ┌───────────────────────┐
-│   Frontend (Web)    │◄────►│   FastAPI Backend (Py3.12) │◄──►│   Citizen Registry DB   │
-│  User / Assisted UI │      │  Multi-Agent Orchestration │     │  MongoDB (3,601 users)  │
-└────────────────────┘      └──────────────┬────────────┘      └───────────────────────┘
-                                            │
-                    ┌───────────────────────┼────────────────────────┐
-                    ▼                       ▼                        ▼
-          ┌──────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐
-          │  Google Gemini     │   │ OpenRouter GPT-OSS-120B│   │  Scikit-Learn Models │
-          │  Intent & Routing   │   │  Deep Eligibility Reasoning│   │ Approval / Uplift    │
-          └──────────────────┘   └─────────────────────┘   └─────────────────────┘
-                                            │
-                                            ▼
-                                 ┌─────────────────────┐
-                                 │  FAISS Vector Search  │
-                                 │   (Policy Documents)  │
-                                 └─────────────────────┘
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
-**Pipeline:** Identity → Eligibility → Prediction → Inclusion
+On macOS or Linux, activate with `source .venv/bin/activate` instead.
 
-## 🛠️ Tech Stack
+Edit `backend/.env` for your setup. For local JSON data, set:
 
-| Layer | Technology |
-|---|---|
-| Backend | FastAPI (Python 3.12) |
-| LLMs | Google Gemini (intent/orchestration), OpenRouter GPT-OSS-120B (deep reasoning) |
-| ML | Scikit-Learn (RandomForest — approval & uplift prediction) |
-| Database | MongoDB (citizen registry) |
-| Search | FAISS (policy document vector search) |
-| Frontend | *(add your frontend framework here, e.g. React + Vite)* |
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Python 3.12+
-- MongoDB instance (local or Atlas)
-- API keys: Google Gemini, OpenRouter
-
-### Backend Setup
-```bash
-git clone https://github.com/vinayak-30-debug/JanSetu.git
-cd JanSetu/backend
-python -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+```dotenv
+USE_MONGO=false
+LLM_MODE=offline
 ```
 
-Create a `.env` file with:
-```
-GEMINI_API_KEY=your_key_here
-OPENROUTER_API_KEY=your_key_here
-MONGODB_URI=your_mongodb_uri
+To use OTP, set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_VERIFY_SERVICE_SID`. For online explanations, set the relevant `GEMINI_API_KEY` and/or `OPENROUTER_API_KEY`. MongoDB can be enabled with `USE_MONGO=true` and a suitable `MONGO_URI`.
+
+Start the API from the `backend` directory so relative data paths resolve correctly:
+
+```powershell
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Run the API:
-```bash
-uvicorn main:app --reload
-```
+The health endpoint is `http://127.0.0.1:8000/api/v1/health`.
 
-### Frontend Setup
-```bash
-cd JanSetu/frontend_repo
-npm install
+## Run the frontend
+
+In a second terminal, from the repository root:
+
+```powershell
+cd frontend_repo
+npm ci
 npm run dev
 ```
 
-> ⚠️ Update the commands above to match your actual entry point and package manager if they differ.
+Vite serves the app at `http://localhost:8080`. The frontend uses `http://<current-host>:8000/api/v1` by default. To point it elsewhere, create `frontend_repo/.env.local` with:
 
-## 👥 Team
+```dotenv
+VITE_API_BASE_URL=http://localhost:8000/api/v1
+```
 
-Built by **Vinayak**, **Shiva**, and **Rohit**.
+The backend's `FRONTEND_ORIGINS` setting must include the frontend origin when it differs from the defaults. Cookie-based OTP sessions also require credentialed CORS, which the backend enables for configured origins.
 
-## 📌 Project Status
+## API overview
 
-Hackathon-ready — core reasoning pipeline, registry, and predictive suite are functional (~90% complete, scale-ready). Contributions and issue reports are welcome.
+- `GET /api/v1/health`: service health.
+- `POST /api/v1/auth/send-otp` and `POST /api/v1/auth/verify-otp`: OTP verification.
+- `POST /api/v1/citizen/lookup`: lookup by Aadhaar, VID, or UID token.
+- `POST /api/v1/query`: scheme eligibility and guidance.
+- `GET /api/v1/policies/all` and `GET /api/v1/policies/search`: scheme catalog and search.
 
-## 📄 License
+Interactive API documentation is available at `http://127.0.0.1:8000/docs` while the backend is running.
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+## Frontend commands
+
+From `frontend_repo`:
+
+```sh
+npm run build
+npm run lint
+npm test
+```
+
+## Configuration and deployment notes
+
+- Keep `.env`, API keys, Twilio credentials, and production secrets out of version control.
+- Before setting `DEBUG=false`, configure strong `SECRET_KEY` and `PII_ENCRYPTION_KEY` values, production `FRONTEND_ORIGINS`, MongoDB, and Twilio Verify. Review the authentication and data storage code before using real citizen records.
+- The embedding model used by policy retrieval may need to download on the backend's first startup.
+
+## License
+
+No `LICENSE` file is currently present in this repository. Add the intended license before describing the project as MIT licensed.
