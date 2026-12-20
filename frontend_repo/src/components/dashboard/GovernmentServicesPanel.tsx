@@ -275,9 +275,9 @@ const ANDHRA_MEESEVA_URL = "https://onlineap.meeseva.gov.in/CitizenPortal/UserIn
 const DELHI_SERVICES_URL = "https://delhi.gov.in/page/citizen-services";
 const UTTAR_PRADESH_SERVICES_URL = "https://edistrict.up.gov.in/";
 
-export function GovernmentServicesPanel() {
+export function GovernmentServicesPanel({ initialState = "Telangana" }: { initialState?: string }) {
   const [query, setQuery] = useState("");
-  const [state, setState] = useState("Telangana");
+  const [state, setState] = useState(initialState);
   const [category, setCategory] = useState("All services");
   const [selectedId, setSelectedId] = useState<string | null>(null);
 

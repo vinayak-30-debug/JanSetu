@@ -71,6 +71,14 @@ export function LeftSidebar() {
           <Building2 size={16} />
           <span>{t("government_services", "Government Services")}</span>
         </button>
+        <button
+          onClick={() => setActiveTab("UP Services")}
+          aria-current={activeTab === "UP Services" ? "page" : undefined}
+          className={`sidebar-nav-item mt-2 flex w-full items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-sidebar-foreground sidebar-section-head ${activeTab === "UP Services" ? "sidebar-nav-item-active bg-sidebar-accent/45" : "bg-sidebar-accent/30 hover:bg-sidebar-accent/50"}`}
+        >
+          <Building2 size={16} />
+          <span>{t("up_services", "UP Services")}</span>
+        </button>
       </div>
 
       <div className="px-4 mt-5">
