@@ -16,7 +16,6 @@ const navItems = [
   { key: "Karnataka Schemes", labelKey: "karnataka_schemes", fallback: "Karnataka Schemes" },
   { key: "Tamil Nadu Schemes", labelKey: "tamil_nadu_schemes", fallback: "Tamil Nadu Schemes" },
   { key: "Government Services", labelKey: "government_services", fallback: "Government Services" },
-  { key: "UP Services", labelKey: "up_services", fallback: "UP Services" },
   { key: "Eligibility", labelKey: "eligibility", fallback: "Eligibility" },
   { key: "Claim Assistance", labelKey: "claim_assistance", fallback: "Claim Assistance" },
   { key: "Optimization", labelKey: "optimization", fallback: "Optimization" },

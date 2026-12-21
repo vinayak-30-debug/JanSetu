@@ -221,6 +221,65 @@ const DELHI_SERVICES: GovernmentService[] = [
   },
 ];
 
+const MADHYA_PRADESH_SERVICES: GovernmentService[] = [
+  {
+    id: "mp-certificates", state: "Madhya Pradesh",
+    name: "Certificates and Citizen Services", department: "Public Service Management Department, Madhya Pradesh",
+    category: "Identity & Certificates", aliases: "caste income residence domicile certificate lok seva e district",
+    summary: "Browse Madhya Pradesh e-Services, including citizen certificates and other department services.",
+    channelUrl: "https://services.mp.gov.in/eservice/eServices",
+  },
+  {
+    id: "mp-residence-certificate", state: "Madhya Pradesh",
+    name: "Residence Certificate", department: "Public Service Management Department, Madhya Pradesh",
+    category: "Identity & Certificates", aliases: "domicile local resident address proof niwas praman patra",
+    summary: "Find the state e-District route for a Madhya Pradesh residence certificate.",
+    channelUrl: "https://mpedistrict.gov.in/MPL/Home.aspx",
+  },
+  {
+    id: "mp-birth-death-certificates", state: "Madhya Pradesh",
+    name: "Birth and Death Certificates", department: "Urban Development & Housing Department, Madhya Pradesh",
+    category: "Civil Registration", aliases: "birth registration death registration janam mrityu certificate",
+    summary: "Apply for urban local body birth or death registration and certificate services online.",
+    channelUrl: "https://www.mpenagarpalika.gov.in/",
+  },
+  {
+    id: "mp-marriage-registration", state: "Madhya Pradesh",
+    name: "Marriage Registration", department: "Urban Development & Housing Department, Madhya Pradesh",
+    category: "Civil Registration", aliases: "marriage certificate vivah registration",
+    summary: "Access marriage registration services through the Madhya Pradesh municipal services portal.",
+    channelUrl: "https://www.mpenagarpalika.gov.in/",
+  },
+  {
+    id: "mp-land-records", state: "Madhya Pradesh",
+    name: "Land Records (MP Bhulekh)", department: "Commissioner, Land Records, Madhya Pradesh",
+    category: "Land & Housing", aliases: "khasra khatauni b1 land map naksha mutation revenue records",
+    summary: "Search Madhya Pradesh land records and request certified copies of Khasra, Khatauni, and maps.",
+    channelUrl: "https://mpbhulekh.gov.in/",
+  },
+  {
+    id: "mp-property-tax-municipal", state: "Madhya Pradesh",
+    name: "Municipal Property Tax and Water Services", department: "Urban Development & Housing Department, Madhya Pradesh",
+    category: "Utilities", aliases: "house tax property tax water bill water connection municipal payment",
+    summary: "Find municipal property tax, water billing, and connection services for Madhya Pradesh urban local bodies.",
+    channelUrl: "https://www.mpenagarpalika.gov.in/",
+  },
+  {
+    id: "mp-driving-licence", state: "Madhya Pradesh",
+    name: "Driving Licence Services", department: "Transport Department, Madhya Pradesh",
+    category: "Transport", aliases: "learner license renewal duplicate address change vehicle transport",
+    summary: "Apply for or manage a learner or driving licence through the official Parivahan service for Madhya Pradesh.",
+    channelUrl: "https://sarathi.parivahan.gov.in/sarathiservice/stateSelection.do",
+  },
+  {
+    id: "mp-public-grievance", state: "Madhya Pradesh",
+    name: "Public Service Grievance and Complaint", department: "Public Service Management Department, Madhya Pradesh",
+    category: "Local & Municipal Services", aliases: "complaint help grievance service delivery cm helpline lok seva",
+    summary: "Register or follow up on a complaint about public services delivered by the Madhya Pradesh government.",
+    channelUrl: "https://cmhelpline.mp.gov.in/",
+  },
+];
+
 const UTTAR_PRADESH_SERVICES: GovernmentService[] = [
   {
     id: "uttar-pradesh-caste-certificate", state: "Uttar Pradesh",
@@ -259,7 +318,7 @@ const UTTAR_PRADESH_SERVICES: GovernmentService[] = [
   },
 ];
 
-const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES, ...DELHI_SERVICES, ...UTTAR_PRADESH_SERVICES];
+const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES, ...DELHI_SERVICES, ...MADHYA_PRADESH_SERVICES, ...UTTAR_PRADESH_SERVICES];
 
 const STATES = [
   "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
@@ -274,6 +333,7 @@ const MEESEVA_SERVICES_URL = "https://www.telangana.gov.in/services/meeseva-serv
 const ANDHRA_MEESEVA_URL = "https://onlineap.meeseva.gov.in/CitizenPortal/UserInterface/Citizen/Home.aspx";
 const DELHI_SERVICES_URL = "https://delhi.gov.in/page/citizen-services";
 const UTTAR_PRADESH_SERVICES_URL = "https://edistrict.up.gov.in/";
+const MP_SERVICES_URL = "https://services.mp.gov.in/eservice/eServices";
 
 export function GovernmentServicesPanel({ initialState = "Telangana" }: { initialState?: string }) {
   const [query, setQuery] = useState("");
@@ -296,7 +356,8 @@ export function GovernmentServicesPanel({ initialState = "Telangana" }: { initia
   const officialServicesUrl = selectedState === "Andhra Pradesh"
     ? ANDHRA_MEESEVA_URL
     : selectedState === "Delhi" ? DELHI_SERVICES_URL
-      : selectedState === "Uttar Pradesh" ? UTTAR_PRADESH_SERVICES_URL : MEESEVA_SERVICES_URL;
+      : selectedState === "Uttar Pradesh" ? UTTAR_PRADESH_SERVICES_URL
+        : selectedState === "Madhya Pradesh" ? MP_SERVICES_URL : MEESEVA_SERVICES_URL;
 
   return (
     <section className="mx-auto max-w-6xl space-y-7 pb-10" aria-labelledby="government-services-title">
