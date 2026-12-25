@@ -31,7 +31,7 @@ const Index = () => {
 
   useEffect(() => {
     closeSchemeDetails();
-    if (userProfile && activeTab !== "Dashboard" && activeTab !== "All Schemes" && activeTab !== "Karnataka Schemes" && activeTab !== "Tamil Nadu Schemes" && activeTab !== "Government Services") {
+    if (userProfile && activeTab !== "Dashboard" && activeTab !== "All Schemes" && activeTab !== "Karnataka Schemes" && activeTab !== "Tamil Nadu Schemes" && activeTab !== "Government Services" && activeTab !== "Gujarat Services") {
       runQuery(`Show me details for ${activeTab}`);
     }
   }, [activeTab, userProfile]);
@@ -72,7 +72,9 @@ const Index = () => {
       case "Tamil Nadu Schemes":
         return <div className="max-w-5xl"><AllSchemesPanel stateFilter="Tamil Nadu" /></div>;
       case "Government Services":
-        return <GovernmentServicesPanel />;
+        return <GovernmentServicesPanel key="government-services" />;
+      case "Gujarat Services":
+        return <GovernmentServicesPanel key="gujarat-services" initialState="Gujarat" />;
       default:
         return renderDashboardLayout();
     }
@@ -86,7 +88,7 @@ const Index = () => {
 
         <main className="flex-1 min-h-0 p-6 overflow-y-auto hide-scrollbar">
           {error && <div role="alert" className="mb-4 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive">{error}</div>}
-          {activeTab !== "Eligibility" && activeTab !== "Claim Assistance" && activeTab !== "Insights" && activeTab !== "All Schemes" && activeTab !== "Karnataka Schemes" && activeTab !== "Tamil Nadu Schemes" && activeTab !== "Government Services" && (
+          {activeTab !== "Eligibility" && activeTab !== "Claim Assistance" && activeTab !== "Insights" && activeTab !== "All Schemes" && activeTab !== "Karnataka Schemes" && activeTab !== "Tamil Nadu Schemes" && activeTab !== "Government Services" && activeTab !== "Gujarat Services" && (
             <HeroSection showSearch={activeTab !== "Optimization"} />
           )}
           {renderContent()}

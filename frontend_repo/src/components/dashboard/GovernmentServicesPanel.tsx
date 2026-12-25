@@ -280,6 +280,72 @@ const MADHYA_PRADESH_SERVICES: GovernmentService[] = [
   },
 ];
 
+const GUJARAT_SERVICES: GovernmentService[] = [
+  {
+    id: "gujarat-income-certificate", state: "Gujarat",
+    name: "Income Certificate", department: "Revenue Department, Gujarat",
+    category: "Identity & Certificates", aliases: "proof of income income proof aay pramanpatra",
+    summary: "Apply for an income certificate through Digital Gujarat citizen services.",
+    channelUrl: "https://www.digitalgujarat.gov.in/Services/CitizenServices.aspx",
+  },
+  {
+    id: "gujarat-domicile-certificate", state: "Gujarat",
+    name: "Domicile Certificate (By Birth)", department: "Revenue Department, Gujarat",
+    category: "Identity & Certificates", aliases: "residence certificate nativity address proof mukam pramanpatra",
+    summary: "Apply for a domicile certificate by birth through Digital Gujarat.",
+    channelUrl: "https://www.digitalgujarat.gov.in/Services/CitizenServices.aspx",
+  },
+  {
+    id: "gujarat-caste-certificate", state: "Gujarat",
+    name: "Caste Certificate", department: "Revenue Department, Gujarat",
+    category: "Identity & Certificates", aliases: "community certificate sc st obc caste proof jati pramanpatra",
+    summary: "Find caste and community certificate services on the official Digital Gujarat portal.",
+    channelUrl: "https://www.digitalgujarat.gov.in/",
+  },
+  {
+    id: "gujarat-ews-certificate", state: "Gujarat",
+    name: "Income and Assets Certificate (EWS)", department: "Digital Gujarat, Government of Gujarat",
+    category: "Identity & Certificates", aliases: "economically weaker section ews income assets certificate",
+    summary: "Apply for the Economically Weaker Sections income and assets certificate listed on Digital Gujarat.",
+    channelUrl: "https://www.digitalgujarat.gov.in/Services/CitizenServices.aspx",
+  },
+  {
+    id: "gujarat-birth-certificate", state: "Gujarat",
+    name: "Birth Certificate", department: "Government of Gujarat",
+    category: "Civil Registration", aliases: "birth registration child certificate janam pramanpatra",
+    summary: "Request a birth certificate through Digital Gujarat’s Digital Seva Setu services.",
+    channelUrl: "https://www.digitalgujarat.gov.in/Services/DSSServices.aspx",
+  },
+  {
+    id: "gujarat-death-certificate", state: "Gujarat",
+    name: "Death Certificate", department: "Government of Gujarat",
+    category: "Civil Registration", aliases: "death registration deceased certificate mrutyu pramanpatra",
+    summary: "Request a death certificate through Digital Gujarat’s Digital Seva Setu services.",
+    channelUrl: "https://www.digitalgujarat.gov.in/Services/DSSServices.aspx",
+  },
+  {
+    id: "gujarat-ration-card", state: "Gujarat",
+    name: "Ration Card Services", department: "Food, Civil Supplies and Consumer Affairs Department, Gujarat",
+    category: "Health & Social Services", aliases: "new ration card add member duplicate separate ration card change",
+    summary: "Apply for a new ration card, add or remove a member, or request a duplicate through Digital Seva Setu.",
+    channelUrl: "https://www.digitalgujarat.gov.in/Services/DSSServices.aspx",
+  },
+  {
+    id: "gujarat-land-records", state: "Gujarat",
+    name: "Land Records (AnyROR)", department: "Revenue Department, Gujarat",
+    category: "Land & Housing", aliases: "7/12 8a vf7 vf8a property card anyror bhulekh land record",
+    summary: "View rural 7/12 and 8A records or urban property cards on Gujarat’s official AnyROR portal.",
+    channelUrl: "https://anyror.gujarat.gov.in/",
+  },
+  {
+    id: "gujarat-driving-licence", state: "Gujarat",
+    name: "Driving Licence Services", department: "Transport Department, Gujarat",
+    category: "Transport", aliases: "learner license renewal duplicate extract driving permit dl",
+    summary: "Find driving licence renewal, duplicate, and extract services listed on Digital Seva Setu.",
+    channelUrl: "https://www.digitalgujarat.gov.in/Services/DSSServices.aspx",
+  },
+];
+
 const UTTAR_PRADESH_SERVICES: GovernmentService[] = [
   {
     id: "uttar-pradesh-caste-certificate", state: "Uttar Pradesh",
@@ -318,7 +384,7 @@ const UTTAR_PRADESH_SERVICES: GovernmentService[] = [
   },
 ];
 
-const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES, ...DELHI_SERVICES, ...MADHYA_PRADESH_SERVICES, ...UTTAR_PRADESH_SERVICES];
+const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES, ...DELHI_SERVICES, ...MADHYA_PRADESH_SERVICES, ...GUJARAT_SERVICES, ...UTTAR_PRADESH_SERVICES];
 
 const STATES = [
   "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
@@ -334,6 +400,14 @@ const ANDHRA_MEESEVA_URL = "https://onlineap.meeseva.gov.in/CitizenPortal/UserIn
 const DELHI_SERVICES_URL = "https://delhi.gov.in/page/citizen-services";
 const UTTAR_PRADESH_SERVICES_URL = "https://edistrict.up.gov.in/";
 const MP_SERVICES_URL = "https://services.mp.gov.in/eservice/eServices";
+const GUJARAT_SERVICES_URL = "https://www.digitalgujarat.gov.in/";
+const OFFICIAL_SERVICES_URL: Record<string, string> = {
+  "Andhra Pradesh": ANDHRA_MEESEVA_URL,
+  Delhi: DELHI_SERVICES_URL,
+  Gujarat: GUJARAT_SERVICES_URL,
+  "Madhya Pradesh": MP_SERVICES_URL,
+  "Uttar Pradesh": UTTAR_PRADESH_SERVICES_URL,
+};
 
 export function GovernmentServicesPanel({ initialState = "Telangana" }: { initialState?: string }) {
   const [query, setQuery] = useState("");
@@ -353,11 +427,7 @@ export function GovernmentServicesPanel({ initialState = "Telangana" }: { initia
 
   const selectedService = ALL_SERVICES.find((service) => service.id === selectedId);
   const selectedState = selectedService?.state || "Telangana";
-  const officialServicesUrl = selectedState === "Andhra Pradesh"
-    ? ANDHRA_MEESEVA_URL
-    : selectedState === "Delhi" ? DELHI_SERVICES_URL
-      : selectedState === "Uttar Pradesh" ? UTTAR_PRADESH_SERVICES_URL
-        : selectedState === "Madhya Pradesh" ? MP_SERVICES_URL : MEESEVA_SERVICES_URL;
+  const officialServicesUrl = OFFICIAL_SERVICES_URL[selectedState] || MEESEVA_SERVICES_URL;
 
   return (
     <section className="mx-auto max-w-6xl space-y-7 pb-10" aria-labelledby="government-services-title">
@@ -419,7 +489,7 @@ export function GovernmentServicesPanel({ initialState = "Telangana" }: { initia
         <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center">
           <FileSearch size={28} className="mx-auto text-muted-foreground" aria-hidden="true" />
           <h3 className="mt-3 text-lg font-semibold">No verified services found</h3>
-          <p className="mx-auto mt-1 max-w-lg text-sm text-muted-foreground">There are no published listings for {state}{query ? ` matching “${query}”` : ""} yet. Choose Telangana or try another search.</p>
+          <p className="mx-auto mt-1 max-w-lg text-sm text-muted-foreground">There are no published listings for {state}{query ? ` matching “${query}”` : ""} yet. Choose Gujarat, Telangana, Andhra Pradesh, Delhi, Madhya Pradesh, or Uttar Pradesh, or try another search.</p>
         </div>
       )}
 
