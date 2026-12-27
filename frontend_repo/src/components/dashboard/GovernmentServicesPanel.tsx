@@ -346,6 +346,17 @@ const GUJARAT_SERVICES: GovernmentService[] = [
   },
 ];
 
+const RAJASTHAN_SERVICES: GovernmentService[] = [
+  { id: "rajasthan-bonafide-certificate", state: "Rajasthan", name: "Bonafide Certificate", department: "Revenue Department, Rajasthan", category: "Identity & Certificates", aliases: "domicile residence certificate proof of residence", summary: "Apply for a digitally signed bonafide certificate through Rajasthan eMitra.", channelUrl: "https://emitra.rajasthan.gov.in/" },
+  { id: "rajasthan-caste-certificate", state: "Rajasthan", name: "Caste and Minority Certificates", department: "Social Justice & Empowerment Department, Rajasthan", category: "Identity & Certificates", aliases: "community certificate sc st obc minority caste proof", summary: "Find caste and minority certificate application services on Rajasthan eMitra.", channelUrl: "https://emitra.rajasthan.gov.in/" },
+  { id: "rajasthan-birth-certificate", state: "Rajasthan", name: "Birth Certificate", department: "Local Self Government Department, Rajasthan", category: "Civil Registration", aliases: "birth registration child janam praman patra", summary: "Request a birth certificate through Rajasthan eMitra citizen services.", channelUrl: "https://emitra.rajasthan.gov.in/" },
+  { id: "rajasthan-death-certificate", state: "Rajasthan", name: "Death Certificate", department: "Local Self Government Department, Rajasthan", category: "Civil Registration", aliases: "death registration deceased mrityu praman patra", summary: "Request a death certificate through Rajasthan eMitra citizen services.", channelUrl: "https://emitra.rajasthan.gov.in/" },
+  { id: "rajasthan-land-records", state: "Rajasthan", name: "Jamabandi and Land Records", department: "Revenue Board, Rajasthan", category: "Land & Housing", aliases: "apna khata khasra khatauni mutation land record ror", summary: "View Jamabandi records and find mutation and other land record services on Apna Khata.", channelUrl: "https://apnakhata.rajasthan.gov.in/" },
+  { id: "rajasthan-ration-card", state: "Rajasthan", name: "Ration Card Services", department: "Food and Civil Supplies Department, Rajasthan", category: "Health & Social Services", aliases: "food security nfsa add member update ration card", summary: "Find ration card and related citizen application services through Rajasthan eMitra.", channelUrl: "https://emitra.rajasthan.gov.in/" },
+  { id: "rajasthan-utility-payments", state: "Rajasthan", name: "Utility Bill Payments", department: "Government of Rajasthan", category: "Utilities", aliases: "electricity water bill payment recharge", summary: "Access utility bill payment services through Rajasthan eMitra.", channelUrl: "https://emitra.rajasthan.gov.in/" },
+  { id: "rajasthan-employment-registration", state: "Rajasthan", name: "Employment Registration", department: "Department of Skill, Employment and Entrepreneurship, Rajasthan", category: "Business & Employment", aliases: "job seeker register employment exchange berojgari", summary: "Find employment registration services through Rajasthan eMitra.", channelUrl: "https://emitra.rajasthan.gov.in/" },
+];
+
 const UTTAR_PRADESH_SERVICES: GovernmentService[] = [
   {
     id: "uttar-pradesh-caste-certificate", state: "Uttar Pradesh",
@@ -384,7 +395,7 @@ const UTTAR_PRADESH_SERVICES: GovernmentService[] = [
   },
 ];
 
-const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES, ...DELHI_SERVICES, ...MADHYA_PRADESH_SERVICES, ...GUJARAT_SERVICES, ...UTTAR_PRADESH_SERVICES];
+const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES, ...DELHI_SERVICES, ...MADHYA_PRADESH_SERVICES, ...GUJARAT_SERVICES, ...RAJASTHAN_SERVICES, ...UTTAR_PRADESH_SERVICES];
 
 const STATES = [
   "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
@@ -401,10 +412,12 @@ const DELHI_SERVICES_URL = "https://delhi.gov.in/page/citizen-services";
 const UTTAR_PRADESH_SERVICES_URL = "https://edistrict.up.gov.in/";
 const MP_SERVICES_URL = "https://services.mp.gov.in/eservice/eServices";
 const GUJARAT_SERVICES_URL = "https://www.digitalgujarat.gov.in/";
+const RAJASTHAN_SERVICES_URL = "https://emitra.rajasthan.gov.in/";
 const OFFICIAL_SERVICES_URL: Record<string, string> = {
   "Andhra Pradesh": ANDHRA_MEESEVA_URL,
   Delhi: DELHI_SERVICES_URL,
   Gujarat: GUJARAT_SERVICES_URL,
+  Rajasthan: RAJASTHAN_SERVICES_URL,
   "Madhya Pradesh": MP_SERVICES_URL,
   "Uttar Pradesh": UTTAR_PRADESH_SERVICES_URL,
 };
