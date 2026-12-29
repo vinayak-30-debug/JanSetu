@@ -16,6 +16,7 @@ const navItems = [
   { key: "Karnataka Schemes", labelKey: "karnataka_schemes", fallback: "Karnataka Schemes" },
   { key: "Tamil Nadu Schemes", labelKey: "tamil_nadu_schemes", fallback: "Tamil Nadu Schemes" },
   { key: "Government Services", labelKey: "government_services", fallback: "Government Services" },
+  { key: "Jammu and Kashmir Services", labelKey: "jammu_and_kashmir_services", fallback: "Jammu and Kashmir Services" },
   { key: "Gujarat Services", labelKey: "gujarat_services", fallback: "Gujarat Services" },
   { key: "Rajasthan Services", labelKey: "rajasthan_services", fallback: "Rajasthan Services" },
   { key: "Bihar Services", labelKey: "bihar_services", fallback: "Bihar Services" },
