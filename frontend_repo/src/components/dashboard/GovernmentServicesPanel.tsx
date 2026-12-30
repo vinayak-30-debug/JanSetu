@@ -346,6 +346,18 @@ const GUJARAT_SERVICES: GovernmentService[] = [
   },
 ];
 
+const HARYANA_SERVICES_URL = "https://saralharyana.gov.in/";
+
+const HARYANA_SERVICES: GovernmentService[] = [
+  { id: "haryana-income-certificate", state: "Haryana", name: "Income Certificate", department: "Revenue and Disaster Management Department, Haryana", category: "Identity & Certificates", aliases: "income proof aay praman patra", summary: "Apply for an income certificate through Haryana Antyodaya SARAL.", channelUrl: HARYANA_SERVICES_URL },
+  { id: "haryana-caste-certificate", state: "Haryana", name: "Caste Certificate", department: "Welfare of Scheduled Castes and Backward Classes Department, Haryana", category: "Identity & Certificates", aliases: "community certificate sc st obc scheduled caste backward class", summary: "Find caste certificate application services through Haryana Antyodaya SARAL.", channelUrl: HARYANA_SERVICES_URL },
+  { id: "haryana-residence-certificate", state: "Haryana", name: "Residence Certificate", department: "Revenue and Disaster Management Department, Haryana", category: "Identity & Certificates", aliases: "domicile niwas address proof", summary: "Find residence certificate application services through Haryana Antyodaya SARAL.", channelUrl: HARYANA_SERVICES_URL },
+  { id: "haryana-birth-certificate", state: "Haryana", name: "Birth and Death Certificates", department: "Urban Local Bodies Department, Haryana", category: "Civil Registration", aliases: "birth registration death certificate janam mrityu", summary: "Access birth and death registration and certificate services through Haryana’s official service portal.", channelUrl: HARYANA_SERVICES_URL },
+  { id: "haryana-ration-card", state: "Haryana", name: "Ration Card Services", department: "Food, Civil Supplies and Consumer Affairs Department, Haryana", category: "Health & Social Services", aliases: "nfsa pds add member update family id", summary: "Find Haryana ration card services and application guidance through Antyodaya SARAL.", channelUrl: HARYANA_SERVICES_URL },
+  { id: "haryana-land-records", state: "Haryana", name: "Land and Revenue Services", department: "Revenue and Disaster Management Department, Haryana", category: "Land & Housing", aliases: "jamabandi mutation property record land registration", summary: "Browse Haryana land and revenue related citizen services on Antyodaya SARAL.", channelUrl: HARYANA_SERVICES_URL },
+  { id: "haryana-driving-licence", state: "Haryana", name: "Driving Licence Services", department: "Transport Department, Haryana", category: "Transport", aliases: "learner licence renewal duplicate vehicle registration", summary: "Find Haryana transport services and application links through Antyodaya SARAL.", channelUrl: HARYANA_SERVICES_URL },
+];
+
 const RAJASTHAN_SERVICES: GovernmentService[] = [
   { id: "rajasthan-bonafide-certificate", state: "Rajasthan", name: "Bonafide Certificate", department: "Revenue Department, Rajasthan", category: "Identity & Certificates", aliases: "domicile residence certificate proof of residence", summary: "Apply for a digitally signed bonafide certificate through Rajasthan eMitra.", channelUrl: "https://emitra.rajasthan.gov.in/" },
   { id: "rajasthan-caste-certificate", state: "Rajasthan", name: "Caste and Minority Certificates", department: "Social Justice & Empowerment Department, Rajasthan", category: "Identity & Certificates", aliases: "community certificate sc st obc minority caste proof", summary: "Find caste and minority certificate application services on Rajasthan eMitra.", channelUrl: "https://emitra.rajasthan.gov.in/" },
@@ -395,7 +407,7 @@ const UTTAR_PRADESH_SERVICES: GovernmentService[] = [
   },
 ];
 
-const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES, ...DELHI_SERVICES, ...MADHYA_PRADESH_SERVICES, ...GUJARAT_SERVICES, ...RAJASTHAN_SERVICES, ...UTTAR_PRADESH_SERVICES];
+const ALL_SERVICES = [...TELANGANA_SERVICES, ...ANDHRA_PRADESH_SERVICES, ...DELHI_SERVICES, ...MADHYA_PRADESH_SERVICES, ...GUJARAT_SERVICES, ...HARYANA_SERVICES, ...RAJASTHAN_SERVICES, ...UTTAR_PRADESH_SERVICES];
 
 const STATES = [
   "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
@@ -417,6 +429,7 @@ const OFFICIAL_SERVICES_URL: Record<string, string> = {
   "Andhra Pradesh": ANDHRA_MEESEVA_URL,
   Delhi: DELHI_SERVICES_URL,
   Gujarat: GUJARAT_SERVICES_URL,
+  Haryana: HARYANA_SERVICES_URL,
   Rajasthan: RAJASTHAN_SERVICES_URL,
   "Madhya Pradesh": MP_SERVICES_URL,
   "Uttar Pradesh": UTTAR_PRADESH_SERVICES_URL,
