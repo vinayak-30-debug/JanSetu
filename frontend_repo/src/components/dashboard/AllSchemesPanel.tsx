@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Building2, ExternalLink, Landmark, ListChecks } from "lucide-react";
 import { fetchSchemeCatalog, SchemeCatalogItem, SchemeCatalogResponse } from "@/lib/api";
+import { safeExternalUrl } from "@/lib/safeUrl";
 
 function toText(value: unknown): string {
   if (value == null) return "N/A";
@@ -286,9 +287,9 @@ export function AllSchemesPanel({ stateFilter }: { stateFilter?: string }) {
                 </p>
               )}
 
-              {selectedScheme.official_url && (
+              {safeExternalUrl(selectedScheme.official_url) && (
                 <a
-                  href={selectedScheme.official_url}
+                  href={safeExternalUrl(selectedScheme.official_url)}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-[12px] mt-2 text-primary hover:underline"

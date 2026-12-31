@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowUpRight, BadgeCheck, Building2, FileSearch, MapPin, Search, X } from "lucide-react";
+import { safeExternalUrl } from "@/lib/safeUrl";
 
 const VERIFIED_ON = "7 Dec 2026";
 type GovernmentService = {
@@ -534,10 +535,14 @@ export function GovernmentServicesPanel({ initialState = "Telangana" }: { initia
             </dl>
             <div className="mt-5 rounded-2xl border border-border p-4">
               <p className="text-sm font-semibold">Official source</p>
-              <a href={selectedService.channelUrl || officialServicesUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-4">Open {selectedState} government service listing <ArrowUpRight size={15} aria-hidden="true" /></a>
+              {safeExternalUrl(selectedService.channelUrl || officialServicesUrl) && (
+                <a href={safeExternalUrl(selectedService.channelUrl || officialServicesUrl)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-4">Open {selectedState} government service listing <ArrowUpRight size={15} aria-hidden="true" /></a>
+              )}
               <p className="mt-2 text-xs text-muted-foreground">External site · {selectedState} Government. Application steps, fees, and processing times are not shown here unless confirmed by the authority.</p>
             </div>
-            <a href={officialServicesUrl} target="_blank" rel="noreferrer" className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-center font-semibold text-primary-foreground hover:opacity-90">Continue to official service information <ArrowUpRight size={17} aria-hidden="true" /></a>
+            {safeExternalUrl(officialServicesUrl) && (
+              <a href={safeExternalUrl(officialServicesUrl)} target="_blank" rel="noopener noreferrer" className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-center font-semibold text-primary-foreground hover:opacity-90">Continue to official service information <ArrowUpRight size={17} aria-hidden="true" /></a>
+            )}
           </article>
         </div>
       )}
