@@ -47,20 +47,9 @@ function parseNumericCandidates(text: string): number[] {
   return out;
 }
 
-function estimateSubsidyFromCategory(item: SchemeCatalogItem): number {
-  const blob = `${item.category || ""} ${item.name || ""} ${item.description || ""}`.toLowerCase();
-  if (blob.includes("health")) return 500000;
-  if (blob.includes("pension")) return 3000;
-  if (blob.includes("education") || blob.includes("scholar")) return 50000;
-  if (blob.includes("farmer") || blob.includes("kisan") || blob.includes("agri")) return 6000;
-  if (blob.includes("housing") || blob.includes("home")) return 120000;
-  if (blob.includes("women") || blob.includes("girl")) return 100000;
-  return 10000;
-}
-
 function governmentSubsidySummary(item: SchemeCatalogItem): { valueText: string; detailText: string } {
   const raw = (item.subsidy_details ?? item.benefits) as unknown;
-  const detailText = toText(raw || "As per government notification.");
+  const detailText = toText(raw || "Benefit details unavailable.");
   const nums: number[] = [];
 
   if (raw && typeof raw === "object") {
@@ -72,12 +61,8 @@ function governmentSubsidySummary(item: SchemeCatalogItem): { valueText: string;
     if (typeof amount === "number" && amount > 0) nums.push(amount);
     if (typeof amount === "string") nums.push(...parseNumericCandidates(amount));
     if (coverage != null) nums.push(...parseNumericCandidates(String(coverage)));
-    if (details != null) nums.push(...parseNumericCandidates(String(details)));
-
-    // Also parse all values from richer benefit dictionaries.
-    for (const value of Object.values(record)) {
-      nums.push(...parseNumericCandidates(toText(value)));
-    }
+    // Descriptive details may contain unrelated numbers, so only use explicit
+    // amount or coverage fields as a monetary benefit.
   } else {
     nums.push(...parseNumericCandidates(toText(raw)));
   }
@@ -96,9 +81,8 @@ function governmentSubsidySummary(item: SchemeCatalogItem): { valueText: string;
     };
   }
 
-  const estimated = estimateSubsidyFromCategory(item);
   return {
-    valueText: `${formatCurrencyAmount(estimated)} (estimated)`,
+    valueText: "Amount not verified",
     detailText,
   };
 }
